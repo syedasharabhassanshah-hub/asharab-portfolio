@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brookfold Dental, Manchester (example website)</title>
+<meta name="description" content="Example website for a fictional mixed NHS and private dental practice in Manchester, built to follow the GDC's guidance on advertising.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Schibsted+Grotesk:wght@400..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --porcelain:#F3F5F4; --paper:#FFFFFF; --ink:#17252E; --ink-soft:#4A5A63; --line:#D5DCD9;
+    --rose:#B4545E; --rose-deep:#8E3B45; --rose-tint:#FBF1F2; --sage:#4F7468; --sage-soft:#E3ECE8; --marker:#F4D23C;
+    --serif:"Newsreader",Georgia,serif; --sans:"Schibsted Grotesk",system-ui,sans-serif;
+    --r-s:8px; --r-l:22px; --wrap:1200px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  body{margin:0;background:var(--porcelain);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--rose);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+  h1,h2,h3{margin:0;line-height:1.08}
+  h1,h2{font-family:var(--serif);font-weight:500;letter-spacing:-.015em}
+  h2{font-size:clamp(32px,4vw,50px);max-width:18ch}
+  h3{font-size:20px;font-weight:700;letter-spacing:-.01em}
+  p{margin:0 0 1em;max-width:62ch}
+  .muted{color:var(--ink-soft)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:999px;padding:13px 24px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;background:var(--rose);color:#fff;white-space:nowrap}
+  .btn:hover{background:var(--rose-deep)}
+  .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+  .btn.line:hover{background:var(--ink);color:#fff}
+
+  /* demo banner */
+  .demo{background:var(--ink);color:#E9EEEC;font-size:14px}
+  .demo .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+  .demo a{color:#fff;font-weight:600}
+  .inspect-btn{appearance:none;border:2px solid var(--marker);background:transparent;color:var(--marker);font:inherit;font-weight:700;padding:5px 14px;border-radius:999px;cursor:pointer}
+  .inspect-btn[aria-pressed="true"]{background:var(--marker);color:var(--ink)}
+
+  /* header */
+  header.site{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+  header.site .wrap{display:flex;align-items:center;gap:28px;height:74px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:600;font-size:24px;letter-spacing:-.01em;white-space:nowrap}
+  nav.main{display:flex;gap:24px;margin-left:auto;font-size:15px}
+  nav.main a{text-decoration:none;color:var(--ink-soft)}
+  nav.main a:hover{color:var(--ink)}
+  .call{font-weight:700;text-decoration:none;white-space:nowrap}
+
+  /* trust bar */
+  .trust{background:var(--sage-soft);border-bottom:1px solid var(--line);font-size:15px}
+  .trust .wrap{display:flex;flex-wrap:wrap;gap:6px 32px;padding-top:11px;padding-bottom:11px}
+  .trust b{font-weight:700}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--sage);margin-right:8px;vertical-align:1px}
+
+  /* hero */
+  .hero{padding:56px 0 110px}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+  .hero h1{font-size:clamp(46px,6.2vw,88px);line-height:.98;letter-spacing:-.025em;max-width:11ch}
+  .hero .lede{font-size:20px;margin:26px 0 30px;color:var(--ink-soft);max-width:40ch}
+  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .facts{display:flex;gap:36px;margin-top:40px;padding-top:24px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .facts div{font-size:14px;color:var(--ink-soft);max-width:16ch;line-height:1.4}
+  .facts strong{display:block;white-space:nowrap;font-family:var(--serif);font-weight:500;font-size:30px;color:var(--ink);line-height:1.1;margin-bottom:4px}
+  .hero-media{position:relative}
+  .hero-media img{width:100%;aspect-ratio:4/4.4;object-fit:cover;border-radius:var(--r-l)}
+
+  /* booking */
+  .book{position:absolute;left:-72px;bottom:-72px;width:min(420px,100%);background:var(--paper);border-radius:var(--r-l);padding:26px;box-shadow:0 24px 60px rgba(23,37,46,.18)}
+  .book h2{font-family:var(--sans);font-size:22px;font-weight:750;letter-spacing:-.01em}
+  .book fieldset{border:0;padding:0;margin:16px 0 0}
+  .book legend{font-weight:700;font-size:14px;margin-bottom:8px}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .choice input{position:absolute;opacity:0;pointer-events:none}
+  .choice span{display:block;border:1.5px solid var(--line);border-radius:var(--r-s);padding:9px 11px;cursor:pointer;font-size:15px;line-height:1.3}
+  .choice small{display:block;color:var(--ink-soft);font-size:13px}
+  .choice input:checked+span{border-color:var(--rose);background:var(--rose-tint);box-shadow:inset 0 0 0 1px var(--rose)}
+  .choice input:focus-visible+span{outline:3px solid var(--rose);outline-offset:2px}
+  .slots{display:flex;flex-wrap:wrap;gap:8px;min-height:38px}
+  .slot{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}
+  .slot[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .book .btn{width:100%;margin-top:18px}
+  .book .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .confirm{margin:10px 0 0;font-size:14px;color:var(--sage);font-weight:600;min-height:1.4em}
+  @media (max-width:980px){
+    .hero{padding:32px 0 56px}.hero .wrap{grid-template-columns:1fr;gap:32px}
+    .hero-media img{aspect-ratio:16/11}
+    .book{position:static;width:100%;margin-top:-56px;margin-left:auto;margin-right:auto;max-width:calc(100% - 24px)}
+  }
+
+  section{padding:96px 0}
+  section+section{border-top:1px solid var(--line)}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+  .head p{margin:0;max-width:44ch}
+
+  /* fees */
+  .fee-toggle{display:inline-flex;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px}
+  .fee-toggle button{border:0;background:transparent;font:inherit;font-weight:700;padding:8px 18px;border-radius:999px;cursor:pointer;color:var(--ink-soft)}
+  .fee-toggle button[aria-selected="true"]{background:var(--ink);color:#fff}
+  table.fees{width:100%;border-collapse:collapse;background:var(--paper);border-radius:var(--r-l);overflow:hidden;border:1px solid var(--line)}
+  .fees th,.fees td{text-align:left;padding:18px 24px;border-bottom:1px solid var(--line);vertical-align:top}
+  .fees tr:last-child td{border-bottom:0}
+  .fees th{font-size:14px;color:var(--ink-soft);font-weight:600;background:#F8FAF9}
+  .fees td:last-child,.fees th:last-child{text-align:right;white-space:nowrap}
+  .fees .price{font-family:var(--serif);font-size:26px;font-weight:500}
+  .fees .what{font-weight:700}
+  .fees .incl{color:var(--ink-soft);font-size:15px}
+  .fee-foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:16px;font-size:14px;color:var(--ink-soft)}
+  .finance{background:var(--rose-tint);color:var(--rose-deep);font-weight:600;padding:10px 16px;border-radius:999px}
+  @media (max-width:640px){
+    .fees thead{display:none}
+    .fees tr{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 18px;border-bottom:1px solid var(--line)}
+    .fees tr:last-child{border-bottom:0}.fees td{padding:0;border:0}.fees td.incl{grid-column:1/-1;grid-row:2}
+  }
+
+  /* treatments */
+  .treat{display:grid;grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:auto auto;gap:20px}
+  .t{background:var(--paper);border-radius:var(--r-l);overflow:hidden;text-decoration:none;display:flex;flex-direction:column;border:1px solid var(--line)}
+  .t img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .t .body{padding:22px 24px 26px}
+  .t p{font-size:15px;color:var(--ink-soft);margin:8px 0 14px}
+  .t .from{font-weight:700;font-size:15px}
+  .t:hover h3{color:var(--rose)}
+  .t.feature{grid-row:span 2}
+  .t.feature img{aspect-ratio:auto;flex:1;min-height:320px}
+  .t.feature h3{font-family:var(--serif);font-weight:500;font-size:34px}
+  @media (max-width:980px){.treat{grid-template-columns:1fr 1fr}.t.feature{grid-column:span 2;grid-row:auto}.t.feature img{min-height:0;aspect-ratio:16/9}}
+  @media (max-width:600px){.treat{grid-template-columns:1fr}.t.feature{grid-column:auto}}
+
+  /* journey */
+  .journey{display:grid;grid-template-columns:repeat(4,1fr);gap:0;list-style:none;margin:0;padding:0;counter-reset:step}
+  .journey li{padding:26px 24px 0 0;border-top:2px solid var(--ink);counter-increment:step;position:relative}
+  .journey li::before{content:counter(step);position:absolute;top:-16px;left:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+  .journey .when{font-size:14px;color:var(--rose);font-weight:700;margin:12px 0 4px}
+  .journey p{font-size:15px;color:var(--ink-soft)}
+  @media (max-width:900px){.journey{grid-template-columns:1fr 1fr;row-gap:36px}}
+  @media (max-width:560px){.journey{grid-template-columns:1fr}}
+
+  /* nervous */
+  .nervous{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .nervous img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:var(--r-l)}
+  .nervous ul{padding:0;margin:24px 0 0;list-style:none;display:grid;gap:14px}
+  .nervous li{padding-left:28px;position:relative}
+  .nervous li::before{content:"";position:absolute;left:0;top:.55em;width:12px;height:12px;border-radius:50%;border:2.5px solid var(--sage)}
+  @media (max-width:900px){.nervous{grid-template-columns:1fr;gap:32px}}
+
+  /* team */
+  .team{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+  .team li{display:grid;grid-template-columns:76px 1.1fr 1.5fr .8fr;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+  .avatar{width:76px;height:76px;border-radius:50%;background:var(--sage-soft);display:grid;place-items:center;font-family:var(--serif);font-size:26px;color:var(--sage)}
+  .team .role{color:var(--ink-soft);font-size:15px}
+  .team .quals{font-size:15px}
+  .team .regno{font-size:15px;font-weight:600;text-align:right}
+  @media (max-width:800px){.team li{grid-template-columns:60px 1fr;gap:4px 16px}.avatar{width:60px;height:60px;font-size:20px;grid-row:span 3}.team .regno{text-align:left}}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;gap:16px}
+  .gallery img{width:100%;height:340px;object-fit:cover;border-radius:var(--r-l)}
+  .gallery figure{margin:0}
+  .caption{font-size:14px;color:var(--ink-soft);margin-top:14px}
+  @media (max-width:800px){.gallery{grid-template-columns:1fr 1fr}.gallery figure:first-child{grid-column:span 2}.gallery img{height:220px}}
+
+  /* reviews + faq */
+  .split{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+  .review-slot{border:2px dashed var(--line);border-radius:var(--r-l);padding:26px;background:var(--paper);margin-top:24px}
+  .review-slot .bar{height:11px;border-radius:6px;background:#E8EDEB;margin:10px 0}
+  .review-slot .bar.s{width:60%}
+  .faq details{border-bottom:1px solid var(--line);padding:18px 0}
+  .faq details:first-child{border-top:1px solid var(--line)}
+  .faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-weight:400;font-size:26px;line-height:1;color:var(--rose)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{margin:12px 0 0;color:var(--ink-soft)}
+  @media (max-width:900px){.split{grid-template-columns:1fr;gap:40px}}
+
+  /* visit */
+  .visit{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+  .visit h3{margin-bottom:12px}
+  .hours{width:100%;border-collapse:collapse;font-size:15px}
+  .hours td{padding:6px 0;border-bottom:1px solid var(--line)}
+  .hours td:last-child{text-align:right}
+  .hours tr.today td{font-weight:700}
+  @media (max-width:800px){.visit{grid-template-columns:1fr}}
+
+  /* footer */
+  footer{background:var(--ink);color:#D8E0DD;padding:72px 0 110px;font-size:15px}
+  footer a{color:#fff}
+  .foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+  footer h3{font-size:16px;color:#fff;margin-bottom:12px}
+  footer .logo{color:#fff;margin-bottom:14px}
+  footer details{border-top:1px solid #33444E;padding:12px 0}
+  footer summary{cursor:pointer;font-weight:700;color:#fff}
+  footer details p{margin:10px 0 0}
+  .legal{margin-top:44px;padding-top:20px;border-top:1px solid #33444E;display:flex;flex-wrap:wrap;gap:8px 28px;color:#A9B6B2;font-size:14px}
+  @media (max-width:800px){.foot{grid-template-columns:1fr}}
+  @media (min-width:801px){footer{padding-bottom:40px}}
+
+  /* mobile action bar */
+  .actionbar{display:none}
+  @media (max-width:800px){
+    .actionbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
+    .actionbar .btn{padding:12px}
+    nav.main,header.site .call{display:none}
+    header.site .wrap{height:64px;gap:12px}
+    header.site .btn{margin-left:auto;padding:10px 16px;font-size:15px}
+    .logo{font-size:21px}
+    .trust .hide-sm{display:none}
+    .trust .wrap{font-size:14px}
+    section{padding:64px 0}
+  }
+
+  /* GDC checklist layer */
+  .gdc{position:relative}
+  .gdc-note{display:none}
+  body.inspect .gdc{outline:3px solid var(--marker);outline-offset:6px;border-radius:6px}
+  body.inspect .gdc-note{display:block;position:relative;z-index:5;margin:12px 0 4px;background:var(--marker);color:var(--ink);font:500 14px/1.45 var(--sans);padding:10px 12px 10px 40px;border-radius:6px;max-width:46ch;text-align:left}
+  body.inspect .gdc-note::before{content:attr(data-n);position:absolute;left:10px;top:9px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--marker);font-weight:800;font-size:12px;display:grid;place-items:center}
+  .inspect-summary{display:none}
+  body.inspect .inspect-summary{display:block;position:fixed;right:20px;bottom:20px;z-index:40;background:var(--ink);color:#fff;border:2px solid var(--marker);border-radius:14px;padding:16px 18px;max-width:300px;font-size:14px;box-shadow:0 12px 30px rgba(23,37,46,.25)}
+  @media (max-width:800px){body.inspect .inspect-summary{bottom:78px;left:12px;right:12px;max-width:none}}
+  .inspect-summary b{color:var(--marker)}
+  .inspect-summary button{margin-top:10px;background:var(--marker);color:var(--ink);border:0;border-radius:999px;font:inherit;font-weight:700;padding:6px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="demo" role="region" aria-label="About this example">
+  <div class="wrap">
+    <span>Example website for a fictional practice, built by <a href="https://asharab-portfolio.vercel.app">Asharab Hassan</a>. Names, numbers and fees are made up.</span>
+    <button class="inspect-btn" id="inspect" aria-pressed="false">Show GDC checklist</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Brookfold Dental, home">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4c-4-3-11-2-11 6 0 5 2 7 3 12 .6 3 1.4 6 3.2 6 2.3 0 2-7 4.8-7s2.5 7 4.8 7c1.8 0 2.6-3 3.2-6 1-5 3-7 3-12 0-8-7-9-11-6z" fill="#B4545E"/></svg>
+      Brookfold Dental
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#treatments">Treatments</a><a href="#fees">Fees</a><a href="#nervous">Nervous patients</a><a href="#team">Our team</a><a href="#faq">Questions</a>
+    </nav>
+    <a class="call" href="tel:+441614960312">0161 496 0312</a>
+    <a class="btn" href="#book">Book online</a>
+  </div>
+</header>
+
+<div class="trust">
+  <div class="wrap">
+    <span class="gdc"><span class="dot" aria-hidden="true"></span><b>Mixed NHS and private practice.</b> New NHS patients under 18 welcome. Adults join privately or on a monthly plan.
+      <span class="gdc-note" data-n="1">Says clearly whether the practice offers NHS, private or both, as the GDC guidance asks.</span></span>
+    <span class="hide-sm">Implants and Invisalign: spread the cost over 12 months</span>
+    <span class="hide-sm" id="open-now">Open today until 6pm</span>
+  </div>
+</div>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>The dentist that tells you the price first.</h1>
+        <p class="lede">Family dentistry in Brookfold, south Manchester. Check-ups, hygiene, emergencies, implants and Invisalign, with every fee on this page before you book.</p>
+        <div class="ctas"><a class="btn" href="#book">Book an appointment</a><a class="btn line" href="#fees">See our fees</a></div>
+        <div class="facts">
+          <div><strong>Same day</strong>Emergency appointments, Monday to Saturday</div>
+          <div><strong>4 clinicians</strong>Every GDC number listed below</div>
+          <div><strong>Step-free</strong>Ground-floor surgery and parking</div>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?w=1400&q=75&auto=format&fit=crop" alt="A dentist chatting with a relaxed patient in a bright treatment room" fetchpriority="high">
+        <form class="book" id="book" aria-labelledby="book-title" onsubmit="return false">
+          <h2 id="book-title">Book an appointment</h2>
+          <fieldset>
+            <legend>What do you need?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="reason" value="Check-up"><span>Check-up<small>30 minutes</small></span></label>
+              <label class="choice"><input type="radio" name="reason" value="Hygienist"><span>Hygienist<small>40 minutes</small></span></label>
+              <label class="choice"><input type="radio" name="reason" value="Emergency" data-today="1"><span>Pain or emergency<small>Seen today</small></span></label>
+              <label class="choice"><input type="radio" name="reason" value="Implant or Invisalign consultation"><span>Implants or Invisalign<small>Free consultation</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Choose a time</legend>
+            <div class="slots" id="slots"><span class="muted" style="font-size:14px">Choose what you need first.</span></div>
+          </fieldset>
+          <button class="btn" id="book-btn" disabled>Request this appointment</button>
+          <p class="confirm" id="confirm" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <section id="treatments">
+    <div class="wrap">
+      <div class="head">
+        <h2>What patients come to us for</h2>
+        <p class="muted">Every treatment has its own page: what happens, how long it takes and what it costs.</p>
+      </div>
+      <div class="treat">
+        <a class="t feature" href="#implants">
+          <img src="https://images.unsplash.com/photo-1593022356769-11f762e25ed9?w=1200&q=70&auto=format&fit=crop" alt="Model showing a dental implant between natural teeth" loading="lazy">
+          <div class="body"><h3>Dental implants</h3><p>A fixed, permanent replacement for a missing tooth. Planned on a 3D scan, so you see the result before anything is placed.</p><span class="from">From £2,450, or 12 monthly payments</span></div>
+        </a>
+        <a class="t" href="#book">
+          <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=800&q=70&auto=format&fit=crop" alt="Dentist checking a patient's teeth with a mirror" loading="lazy">
+          <div class="body"><h3>Check-ups and hygiene</h3><p>A full check every six to twelve months, with the hygienist on the same visit.</p><span class="from">NHS Band 1, or from £65</span></div>
+        </a>
+        <a class="t" href="#book">
+          <img src="https://images.unsplash.com/photo-1564420228450-d9a5bc8d6565?w=800&q=70&auto=format&fit=crop" alt="Hands holding clear aligners and their case" loading="lazy">
+          <div class="body"><h3>Invisalign</h3><p>Clear aligners for crooked or crowded teeth, usually six to eighteen months.</p><span class="from">From £3,200</span></div>
+        </a>
+        <a class="t" href="#book">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=800&q=70&auto=format&fit=crop" alt="Dentist looking at X-ray images on a light box" loading="lazy">
+          <div class="body"><h3>Emergency dentistry</h3><p>Toothache, a broken tooth or swelling. Call before 10am and we see you today.</p><span class="from">From £27.40</span></div>
+        </a>
+        <a class="t" href="#book">
+          <img src="https://images.unsplash.com/photo-1771442873038-dda05b6ca447?w=800&q=70&auto=format&fit=crop" alt="Gloved hand holding dental instruments" loading="lazy">
+          <div class="body"><h3>Fillings, crowns and root canals</h3><p>Repairs done with a written estimate first, NHS or private.</p><span class="from">NHS Band 2, or from £120</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="fees">
+    <div class="wrap">
+      <div class="head">
+        <h2>Fees, before you sit in the chair</h2>
+        <div class="fee-toggle" role="tablist" aria-label="Fee type">
+          <button role="tab" aria-selected="true" aria-controls="fees-nhs" id="tab-nhs">NHS</button>
+          <button role="tab" aria-selected="false" aria-controls="fees-private" id="tab-private">Private</button>
+        </div>
+      </div>
+      <div class="gdc">
+        <table class="fees" id="fees-nhs" role="tabpanel" aria-labelledby="tab-nhs">
+          <thead><tr><th scope="col">Course of treatment</th><th scope="col">What it covers</th><th scope="col">You pay</th></tr></thead>
+          <tbody>
+            <tr><td class="what">Band 1</td><td class="incl">Examination, diagnosis, X-rays, scale and polish if needed, advice on keeping teeth healthy</td><td class="price">£27.40</td></tr>
+            <tr><td class="what">Band 2</td><td class="incl">Everything in Band 1, plus fillings, root canal treatment and extractions</td><td class="price">£75.30</td></tr>
+            <tr><td class="what">Band 3</td><td class="incl">Everything in Bands 1 and 2, plus crowns, dentures and bridges</td><td class="price">£326.70</td></tr>
+            <tr><td class="what">Urgent care</td><td class="incl">Emergency assessment and treatment to relieve pain</td><td class="price">£27.40</td></tr>
+          </tbody>
+        </table>
+        <table class="fees" id="fees-private" role="tabpanel" aria-labelledby="tab-private" hidden>
+          <thead><tr><th scope="col">Treatment</th><th scope="col">What it covers</th><th scope="col">From</th></tr></thead>
+          <tbody>
+            <tr><td class="what">New patient examination</td><td class="incl">Full check, two X-rays, treatment plan in writing</td><td class="price">£65</td></tr>
+            <tr><td class="what">Hygienist visit</td><td class="incl">40 minutes, including air polishing</td><td class="price">£75</td></tr>
+            <tr><td class="what">White filling</td><td class="incl">Per tooth, depending on size</td><td class="price">£120</td></tr>
+            <tr><td class="what">Single implant</td><td class="incl">Implant, abutment and crown, with a written quote after consultation</td><td class="price">£2,450</td></tr>
+            <tr><td class="what">Invisalign</td><td class="incl">Full course including retainers</td><td class="price">£3,200</td></tr>
+          </tbody>
+        </table>
+        <span class="gdc-note" data-n="2">Fees are published and explained in plain terms. The GDC expects advertised prices to be clear and not misleading.</span>
+      </div>
+      <div class="fee-foot">
+        <span>NHS charges are set nationally and change each April; example figures shown. Private prices are a starting point, with a written estimate before treatment.</span>
+        <span class="finance">0% finance over 12 months on treatments over £1,000</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="implants">
+    <div class="wrap">
+      <div class="head">
+        <h2>Your implant, step by step</h2>
+        <p class="muted">Most patients ask how long it takes and when they pay. This is the usual path for a single tooth.</p>
+      </div>
+      <ol class="journey">
+        <li><h3>Consultation and 3D scan</h3><p class="when">Week 1, free</p><p>We scan your jaw, show you the planned result on screen and give you a fixed written quote.</p></li>
+        <li><h3>Implant placed</h3><p class="when">Week 2 to 4</p><p>About an hour under local anaesthetic. Most people are back at work the next day.</p></li>
+        <li><h3>Healing</h3><p class="when">3 to 6 months</p><p>The implant bonds with the bone. You wear a temporary tooth, so there is no visible gap.</p></li>
+        <li><h3>Crown fitted</h3><p class="when">Final visit</p><p>Your permanent crown is matched to your other teeth and fitted. Checked again a year later.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="nervous">
+    <div class="wrap nervous">
+      <img src="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?w=1200&q=70&auto=format&fit=crop" alt="A calm, bright treatment room with a window" loading="lazy">
+      <div>
+        <h2>Nervous about the dentist? Most of our patients were.</h2>
+        <p class="muted" style="margin-top:20px">Tell us when you book and we plan the visit around you.</p>
+        <ul>
+          <li>A longer first appointment, just to talk and look, with no treatment unless you want it</li>
+          <li>A raised hand stops everything, every time</li>
+          <li>Headphones, a blanket and a quieter appointment at the start of the day</li>
+          <li>Referral for sedation if you need more help</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="head">
+        <h2>The people who will look after you</h2>
+        <p class="muted">Qualifications and General Dental Council registration for everyone who treats you, so you can check them yourself.</p>
+      </div>
+      <div class="gdc">
+        <ul class="team">
+          <li><div class="avatar" aria-hidden="true">RO</div><div><h3>Dr Ruth Okafor</h3><div class="role">Principal dentist</div></div><div class="quals">BDS, University of Manchester (UK), 2008. MJDF RCS (England), 2011</div><div class="regno">GDC no. 000001</div></li>
+          <li><div class="avatar" aria-hidden="true">TW</div><div><h3>Dr Tomasz Wiśniewski</h3><div class="role">Dentist with an interest in implants</div></div><div class="quals">Lek. dent., Medical University of Warsaw (Poland), 2012</div><div class="regno">GDC no. 000002</div></li>
+          <li><div class="avatar" aria-hidden="true">PS</div><div><h3>Priya Shah</h3><div class="role">Dental hygienist</div></div><div class="quals">Dip. Dental Hygiene, University of Liverpool (UK), 2016</div><div class="regno">GDC no. 000003</div></li>
+          <li><div class="avatar" aria-hidden="true">AK</div><div><h3>Aimee Kerr</h3><div class="role">Dental nurse</div></div><div class="quals">National Diploma in Dental Nursing (UK), 2019</div><div class="regno">GDC no. 000004</div></li>
+        </ul>
+        <span class="gdc-note" data-n="3">Each registered professional shows their qualification, the country it was gained in and their GDC number. Titles say "with an interest in", never "specialist", unless the dentist is on a GDC specialist list.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="inside">
+    <div class="wrap">
+      <div class="head"><h2>Inside the practice</h2></div>
+      <div class="gallery">
+        <figure><img src="https://images.unsplash.com/photo-1643660526741-094639fbe53a?w=1200&q=70&auto=format&fit=crop" alt="Treatment room with a dental chair and artwork on the wall" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=700&q=70&auto=format&fit=crop" alt="Bright treatment room with a large window" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1600170311833-c2cf5280ce49?w=700&q=70&auto=format&fit=crop" alt="Dentist pointing at a 3D dental scan on a tablet" loading="lazy"></figure>
+      </div>
+      <p class="caption">Example photos. A live site uses photographs of the practice's own rooms and team.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap split">
+      <div>
+        <h2>What patients say</h2>
+        <p class="muted" style="margin-top:16px">On a live site, the practice's own Google rating and latest reviews appear here and update by themselves. We never write or copy reviews.</p>
+        <div class="review-slot" aria-label="Space for the practice's Google reviews">
+          <strong>Your Google reviews</strong>
+          <div class="bar"></div><div class="bar"></div><div class="bar s"></div>
+          <div class="bar" style="margin-top:20px"></div><div class="bar s"></div>
+        </div>
+      </div>
+      <div class="faq">
+        <h2 style="margin-bottom:24px">Questions we get every week</h2>
+        <details><summary>Are you taking new NHS patients?</summary><p>Yes for children under 18. For adults, our NHS list is full at the moment, so we offer private care or a monthly plan from £16.50. We will tell you straight away if NHS places open.</p></details>
+        <details><summary>I'm in pain. Can you see me today?</summary><p>Call before 10am on a weekday or Saturday and we keep emergency slots for the same day. Out of hours, call NHS 111.</p></details>
+        <details><summary>How does paying monthly work?</summary><p>Treatments over £1,000 can be spread over 12 months at 0%, subject to a credit check. You see the monthly amount in your written quote.</p></details>
+        <details><summary>Do I need a referral for implants or Invisalign?</summary><p>No. Book a free consultation directly, even if your regular dentist is somewhere else.</p></details>
+        <details><summary>Is there parking and step-free access?</summary><p>Yes. Four spaces behind the practice, including a disabled bay, and the treatment room is on the ground floor.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <h2 style="margin-bottom:40px">Finding us</h2>
+      <div class="visit">
+        <div class="gdc">
+          <h3>Address and contact</h3>
+          <p>Brookfold Dental<br>14 Mill Lane, Brookfold<br>Manchester M00 0XX</p>
+          <p><a href="tel:+441614960312">0161 496 0312</a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+          <span class="gdc-note" data-n="4">Practice name, full address, phone number and email are all on the page.</span>
+        </div>
+        <div>
+          <h3>Opening hours</h3>
+          <table class="hours" id="hours">
+            <tr data-d="1"><td>Monday</td><td>8am to 6pm</td></tr>
+            <tr data-d="2"><td>Tuesday</td><td>8am to 6pm</td></tr>
+            <tr data-d="3"><td>Wednesday</td><td>8am to 7.30pm</td></tr>
+            <tr data-d="4"><td>Thursday</td><td>8am to 6pm</td></tr>
+            <tr data-d="5"><td>Friday</td><td>8am to 5pm</td></tr>
+            <tr data-d="6"><td>Saturday</td><td>9am to 1pm</td></tr>
+            <tr data-d="0"><td>Sunday</td><td>Closed</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3>Getting here</h3>
+          <p>Two minutes from the Brookfold tram stop. Free parking for four cars behind the practice, including one disabled bay.</p>
+          <p>Out of hours, call NHS 111 for urgent dental advice.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo">Brookfold Dental</div>
+        <p>Mixed NHS and private dental practice. Registered with the Care Quality Commission.</p>
+        <p class="gdc">Our dental professionals are registered with the <a href="https://www.gdc-uk.org" rel="noopener">General Dental Council</a>, 37 Wimpole Street, London W1G 8DQ. You can check any registration on the GDC's online register.
+          <span class="gdc-note" data-n="5">Links to the GDC website and gives its address, so patients can check registrations.</span></p>
+      </div>
+      <div class="gdc">
+        <h3>Complaints</h3>
+        <details><summary>How to make a complaint</summary><p>Speak to our practice manager in person, by phone or in writing. We acknowledge every complaint within 3 working days and aim to give a full answer within 10 working days.</p></details>
+        <details><summary>If you are unhappy with our answer</summary><p>For NHS treatment, contact your local Integrated Care Board, and then the Parliamentary and Health Service Ombudsman. For private treatment, contact the <a href="https://dentalcomplaints.org.uk" rel="noopener">Dental Complaints Service</a>.</p></details>
+        <span class="gdc-note" data-n="6">The complaints procedure is on the site, with the next step for NHS and for private patients. This is the item practice websites most often miss.</span>
+      </div>
+      <div>
+        <h3>Policies</h3>
+        <p><a href="#">Privacy notice</a><br><a href="#">Accessibility</a><br><a href="#">Cookie settings</a></p>
+        <p style="font-size:13px;color:#A9B6B2">Example photography from Unsplash.</p>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Brookfold Dental Ltd. Registered in England, company no. 00000000.</span>
+      <span class="gdc">Website last updated: <time datetime="2026-11-30">30 November 2026</time>
+        <span class="gdc-note" data-n="7">Shows the date the site was last updated, as the GDC guidance asks.</span></span>
+    </div>
+  </div>
+</footer>
+
+<div class="actionbar" aria-label="Quick actions">
+  <a class="btn line" href="tel:+441614960312">Call</a>
+  <a class="btn" href="#book">Book online</a>
+</div>
+
+<div class="inspect-summary" role="status" aria-live="polite">
+  <b>7 GDC checklist items</b> marked in yellow: practice status, fees, clinician registration, contact details, a GDC link, the complaints route and a last-updated date.
+  <br><button type="button" id="inspect-off">Hide checklist</button>
+</div>
+
+<script>
+  const ib = document.getElementById('inspect');
+  const setInspect = on => { document.body.classList.toggle('inspect', on); ib.setAttribute('aria-pressed', on); ib.textContent = on ? 'Hide GDC checklist' : 'Show GDC checklist'; };
+  ib.addEventListener('click', () => setInspect(!document.body.classList.contains('inspect')));
+  document.getElementById('inspect-off').addEventListener('click', () => setInspect(false));
+
+  const tabs = [document.getElementById('tab-nhs'), document.getElementById('tab-private')];
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); document.getElementById(x.getAttribute('aria-controls')).hidden = !on; });
+  }));
+
+  const hours = { 0:null, 1:[8,18], 2:[8,18], 3:[8,19.5], 4:[8,18], 5:[8,17], 6:[9,13] };
+  const now = new Date(), d = now.getDay(), h = now.getHours() + now.getMinutes()/60;
+  document.querySelector(`#hours tr[data-d="${d}"]`)?.classList.add('today');
+  const fmt = x => { const hh = Math.floor(x), mm = x % 1 ? '.30' : ''; return (hh > 12 ? hh - 12 : hh) + mm + (hh >= 12 ? 'pm' : 'am'); };
+  const today = hours[d];
+  document.getElementById('open-now').textContent = today && h < today[1] ? (h < today[0] ? `Opens today at ${fmt(today[0])}` : `Open today until ${fmt(today[1])}`) : 'Closed now. For urgent advice call NHS 111.';
+
+  const slotsEl = document.getElementById('slots'), btn = document.getElementById('book-btn'), confirmEl = document.getElementById('confirm');
+  let chosen = null, reason = null;
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  function nextSlots(todayOnly) {
+    const out = [];
+    for (let add = 0; out.length < 6 && add < 10; add++) {
+      const day = new Date(); day.setDate(day.getDate() + add);
+      const oh = hours[day.getDay()]; if (!oh) continue;
+      for (let t = oh[0] + 1; t < oh[1] - .5 && out.length < 6; t += 2.5) {
+        if (add === 0 && t <= h + .5) continue;
+        out.push((add === 0 ? 'Today' : add === 1 ? 'Tomorrow' : days[day.getDay()] + ' ' + day.getDate()) + ', ' + fmt(Math.round(t * 2) / 2));
+      }
+      if (todayOnly) break;
+    }
+    return out;
+  }
+  document.querySelectorAll('input[name="reason"]').forEach(r => r.addEventListener('change', () => {
+    reason = r.value; chosen = null; btn.disabled = true; btn.textContent = 'Request this appointment'; confirmEl.textContent = '';
+    const list = nextSlots(!!r.dataset.today);
+    slotsEl.innerHTML = '';
+    if (!list.length) { slotsEl.innerHTML = '<span class="muted" style="font-size:14px">No times left today. Call 0161 496 0312 and we will fit you in.</span>'; return; }
+    list.forEach(label => { const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.textContent = label; b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', () => { slotsEl.querySelectorAll('.slot').forEach(x => x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); chosen = label; btn.disabled = false; });
+      slotsEl.appendChild(b); });
+  }));
+  btn.addEventListener('click', () => { if (!chosen) return; confirmEl.textContent = `Requested: ${reason}, ${chosen}. On a live site the practice texts you to confirm.`; btn.textContent = 'Appointment requested'; btn.disabled = true; });
+</script>
+</body>
+</html>

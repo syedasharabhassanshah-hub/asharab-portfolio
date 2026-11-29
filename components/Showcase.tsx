@@ -19,6 +19,20 @@ type Example = {
  *  public/work/example-<slug>-full.webp at 1200px wide. */
 const examples: Example[] = [
   {
+    slug: "dental",
+    trade: "Dental practice",
+    name: "Brookfold Dental",
+    town: "Manchester",
+    idea: "Puts every fee on the page and books the right appointment in two taps.",
+    points: [
+      "NHS and private fees side by side",
+      "GDC numbers and complaints route, as the GDC asks",
+      "Calm page for nervous patients",
+    ],
+    height: 7407,
+    swatch: ["#f3f5f4", "#b4545e"],
+  },
+  {
     slug: "electrician",
     trade: "Electrician",
     name: "Brightwell Electrical",
@@ -117,10 +131,10 @@ export default function Showcase() {
       <div className="mx-auto max-w-[86rem] px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <h2 className="type-section">Six trades, six different sites</h2>
+            <h2 className="type-section">Seven businesses, seven different sites</h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
               No template with the colours swapped. Each example below was
-              designed around how that trade actually wins work. They are for
+              designed around how that business actually wins work. They are for
               made-up businesses, so open them and click everything.
             </p>
           </div>
