@@ -22,9 +22,9 @@ export default function Hero() {
             {site.fullName}, web developer and digital solutions partner. Since
             {" "}
             {site.since} I&rsquo;ve built more than fifty of them &mdash;
-            storefronts, service sites, and search visibility for medical
-            equipment suppliers, ecommerce brands, consultancies, and the local
-            trades.
+            storefronts, service sites, and search visibility for dental and
+            medical practices, medical equipment suppliers, ecommerce brands,
+            consultancies, and the local trades.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
