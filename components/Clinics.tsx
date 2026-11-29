@@ -44,10 +44,10 @@ const packages = [
 
 export default function Clinics() {
   return (
-    <section id="clinics" className="relative py-20 sm:py-28">
-      <div className="mx-auto max-w-[86rem] px-6 lg:px-10">
+    <div>
+      <div>
         <div className="max-w-3xl">
-          <h2 className="type-section">For dental, GP and therapy practices</h2>
+          <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">Prices for dental, GP and therapy practices</h3>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">
             Dentists, private GPs, NHS surgeries, physios, chiropractors and
             osteopaths. Your website has to win patients and meet the GDC, CQC
@@ -56,13 +56,13 @@ export default function Clinics() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {packages.map((pack) => (
             <Reveal key={pack.name}>
               <div className="flex h-full flex-col rounded-xl border border-ink-line bg-ink-raised p-8">
-                <h3 className="font-display text-xl font-semibold tracking-tight">
+                <h4 className="font-display text-xl font-semibold tracking-tight">
                   {pack.name}
-                </h3>
+                </h4>
                 <p className="mt-4 font-display text-4xl font-bold tracking-tight text-signal">
                   {pack.price}
                 </p>
@@ -109,6 +109,6 @@ export default function Clinics() {
           </p>
         </div>
       </div>
-    </section>
+    </div>
   );
 }

@@ -34,15 +34,12 @@ const packages = [
 
 export default function Trades() {
   return (
-    <section
-      id="trades"
-      className="relative border-y border-ink-line bg-ink-raised/60 py-20 sm:py-28"
-    >
-      <div className="mx-auto max-w-[86rem] px-6 lg:px-10">
+    <div>
+      <div>
         <div className="max-w-3xl">
-          <h2 className="type-section">
-            Two fixed prices, nothing to pay up front
-          </h2>
+          <h3 className="font-display text-2xl font-bold tracking-tight sm:text-3xl">
+            Prices for trades businesses
+          </h3>
           <p className="mt-6 max-w-xl text-base leading-relaxed text-muted">
             Electricians, plumbers, builders, roofers, joiners and decorators.
             When someone searches for your trade in your town, they should find
@@ -51,14 +48,14 @@ export default function Trades() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-6 lg:grid-cols-2">
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
           {packages.map((pack) => (
             <Reveal key={pack.name}>
               <div className="flex h-full flex-col rounded-xl border border-ink-line bg-ink p-8 sm:p-10">
                 <div className="flex flex-wrap items-baseline justify-between gap-4">
-                  <h3 className="font-display text-2xl font-semibold tracking-tight">
+                  <h4 className="font-display text-2xl font-semibold tracking-tight">
                     {pack.name}
-                  </h3>
+                  </h4>
                   <p className="font-display text-4xl font-bold tracking-tight text-signal">
                     {pack.price}
                   </p>
@@ -108,6 +105,6 @@ export default function Trades() {
         </div>
 
       </div>
-    </section>
+    </div>
   );
 }

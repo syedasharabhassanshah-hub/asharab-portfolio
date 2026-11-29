@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import Work from "@/components/Work";
 import Trades from "@/components/Trades";
 import Clinics from "@/components/Clinics";
+import Prices from "@/components/Prices";
 import Showcase from "@/components/Showcase";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Services from "@/components/Services";
@@ -53,8 +54,7 @@ export default function Home() {
       <main>
         <Hero />
         <Showcase />
-        <Clinics />
-        <Trades />
+        <Prices clinics={<Clinics />} trades={<Trades />} />
         <Work />
         <Services />
         <Process />
