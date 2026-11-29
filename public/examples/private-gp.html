@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loomhouse Doctors, Manchester (example website)</title>
+<meta name="description" content="Example website for a fictional private GP clinic in Spinningfields, Manchester, built to show the CQC rating, GMC registration, prices and complaints route a private GP site needs.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500..800&family=Red+Hat+Text:wght@400..600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --indigo:#1E2761; --indigo-2:#2B3680; --indigo-ink:#141A45;
+    --paper:#F3F4F8; --white:#FFFFFF; --ink:#1A1F3A; --ink-soft:#4E5577; --line:#D9DCE8;
+    --amber:#FFB000; --amber-deep:#B87800; --amber-tint:#FFF4DA;
+    --mint:#D5EEE2; --mint-ink:#1D5C44;
+    --marker:#6EF0C0;
+    --display:"Red Hat Display",system-ui,sans-serif; --text:"Red Hat Text",system-ui,sans-serif;
+    --wrap:1200px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:86px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--amber-deep);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+  h1,h2,h3{margin:0;font-family:var(--display);line-height:1.06}
+  h2{font-size:clamp(30px,3.8vw,46px);font-weight:700;letter-spacing:-.02em;max-width:20ch}
+  h3{font-size:19px;font-weight:700;letter-spacing:-.005em}
+  p{margin:0 0 1em;max-width:64ch}
+  .muted{color:var(--ink-soft)}
+  .num{font-variant-numeric:tabular-nums}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:13px 22px;font:600 16px/1.2 var(--text);cursor:pointer;text-decoration:none;background:var(--indigo);color:#fff;white-space:nowrap}
+  .btn:hover{background:var(--indigo-2)}
+  .btn.amber{background:var(--amber);color:var(--indigo-ink)}
+  .btn.amber:hover{background:#FFC233}
+  .btn.line{background:transparent;color:var(--indigo);box-shadow:inset 0 0 0 2px var(--indigo)}
+  .btn.line:hover{background:var(--indigo);color:#fff}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  section{padding:96px 0}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:40px}
+  .head p{margin:0;max-width:46ch}
+
+  /* demo banner */
+  .demo{background:var(--indigo-ink);color:#E4E7F5;font-size:14px}
+  .demo .wrap{display:flex;gap:16px;align-items:center;justify-content:space-between;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+  .demo a{color:#fff;font-weight:600}
+  .inspect-btn{appearance:none;border:2px solid var(--marker);background:transparent;color:var(--marker);font:inherit;font-weight:700;padding:5px 14px;border-radius:999px;cursor:pointer}
+  .inspect-btn[aria-pressed="true"]{background:var(--marker);color:var(--indigo-ink)}
+
+  /* emergency line */
+  .urgent{background:var(--white);border-bottom:1px solid var(--line);font-size:14.5px}
+  .urgent .wrap{padding-top:8px;padding-bottom:8px}
+  .urgent b{font-weight:600}
+
+  /* header */
+  header.site{background:rgba(243,244,248,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+  header.site .wrap{display:flex;align-items:center;gap:28px;height:70px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.02em;white-space:nowrap;color:var(--indigo)}
+  nav.main{display:flex;gap:22px;margin-left:auto;font-size:15px}
+  nav.main a{text-decoration:none;color:var(--ink-soft)}
+  nav.main a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+  .call{font-weight:600;text-decoration:none;white-space:nowrap}
+
+  /* hero */
+  .hero{padding:64px 0 88px}
+  .hero .wrap{display:grid;grid-template-columns:1fr 1.02fr;gap:56px;align-items:start}
+  .hero h1{font-size:clamp(44px,5.8vw,82px);font-weight:800;line-height:.98;letter-spacing:-.035em;color:var(--indigo);max-width:11ch}
+  .hero .lede{font-size:20px;margin:24px 0 28px;color:var(--ink-soft);max-width:40ch}
+  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+  /* CQC panel */
+  .cqc{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center;margin-top:40px;background:var(--white);border:1px solid var(--line);border-left:6px solid #00857A;border-radius:12px;padding:18px 20px;max-width:470px}
+  .cqc .rating{grid-row:span 3;display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:#00857A;color:#fff;font:800 19px/1 var(--display);text-align:center}
+  .cqc .who{font-size:14px;color:var(--ink-soft)}
+  .cqc .what{font:700 18px/1.25 var(--display)}
+  .cqc .when{font-size:14px}
+  .cqc .when a{font-weight:600}
+  .cqc .demo-tag{grid-column:1/-1;font-size:12.5px;color:var(--ink-soft);border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
+
+  /* booking panel: the dial */
+  .planner{background:var(--indigo);color:#fff;border-radius:22px;padding:28px;position:relative}
+  .planner h2{font-size:24px;font-weight:700;letter-spacing:-.01em;color:#fff}
+  .planner .sub{color:#B9BFE3;font-size:15px;margin:6px 0 18px}
+  .planner fieldset{border:0;padding:0;margin:0}
+  .planner legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .plan-grid{display:grid;grid-template-columns:1fr 210px;gap:22px;align-items:start}
+  .needs{display:grid;gap:6px}
+  .need input{position:absolute;opacity:0;pointer-events:none}
+  .need input+span{display:grid;grid-template-columns:1fr auto;gap:0 10px;padding:9px 12px;border-radius:10px;cursor:pointer;border:1.5px solid rgba(255,255,255,.14);font-size:15px;line-height:1.3}
+  .need input+span:hover{border-color:rgba(255,255,255,.4)}
+  .need b{font-weight:600}
+  .need em{font-style:normal;color:#B9BFE3;font-size:13px;grid-column:1}
+  .need .p{grid-row:1/3;grid-column:2;align-self:center;font:700 16px var(--display);font-variant-numeric:tabular-nums}
+  .need input:checked+span{background:var(--amber);border-color:var(--amber);color:var(--indigo-ink)}
+  .need input:checked+span em{color:#5A4300}
+  .need input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+  .dial{position:sticky;top:96px;text-align:center}
+  .dial svg{width:100%;max-width:210px;height:auto;display:block;margin:0 auto}
+  .dial .arc{transition:stroke-dashoffset .6s cubic-bezier(.3,.7,.2,1)}
+  .dial .mins{font:800 44px/1 var(--display);fill:#fff;font-variant-numeric:tabular-nums}
+  .dial .unit{font:600 13px var(--text);fill:#B9BFE3}
+  .dial .price{font:800 26px/1 var(--display);fill:var(--amber);font-variant-numeric:tabular-nums}
+  .dial-note{font-size:13.5px;color:#B9BFE3;margin:10px auto 0;max-width:24ch;line-height:1.4}
+  .slots-wrap{margin-top:22px;border-top:1px solid rgba(255,255,255,.16);padding-top:18px}
+  .slots-wrap h3{font-size:15px;font-weight:600;font-family:var(--text);color:#DDE0F3;margin-bottom:10px}
+  .slots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .slot{display:block;text-align:left;border:1.5px solid rgba(255,255,255,.2);background:transparent;color:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;line-height:1.35;cursor:pointer}
+  .slot small{display:block;color:#B9BFE3;font-size:12.5px}
+  .slot:hover{border-color:#fff}
+  .slot[aria-pressed="true"]{background:#fff;color:var(--indigo-ink);border-color:#fff}
+  .slot[aria-pressed="true"] small{color:var(--ink-soft)}
+  .planner .btn{width:100%;margin-top:16px}
+  .planner .btn:disabled{background:transparent;color:#B9BFE3;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.28);opacity:1}
+  .confirm{font-size:14.5px;color:#fff;margin:12px 0 0;min-height:1px}
+  .planner .fine{font-size:13px;color:#B9BFE3;margin:12px 0 0}
+  .planner .fine a{color:#fff}
+
+  /* prices */
+  #prices{background:var(--white);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  table.prices{width:100%;border-collapse:collapse;font-size:16px}
+  .prices th{text-align:left;font:600 14px var(--text);color:var(--ink-soft);padding:0 14px 12px 0;border-bottom:2px solid var(--indigo)}
+  .prices td{padding:16px 14px 16px 0;border-bottom:1px solid var(--line);vertical-align:top}
+  .prices .svc{font-weight:600;min-width:180px}
+  .prices .incl{color:var(--ink-soft);font-size:15px}
+  .prices .t{white-space:nowrap;font-variant-numeric:tabular-nums;width:150px}
+  .bar{display:block;height:6px;border-radius:3px;background:var(--paper);margin-top:7px;width:120px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--amber)}
+  .prices .price{text-align:right;font:700 19px var(--display);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--indigo)}
+  .price-notes{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+  .price-notes h3{margin-bottom:8px}
+  .price-notes p{font-size:15.5px;color:var(--ink-soft)}
+
+  /* appointment steps */
+  .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:s;border-top:2px solid var(--indigo)}
+  .steps li{counter-increment:s;padding:22px 24px 0 0}
+  .steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--indigo);color:#fff;font:700 15px var(--display);margin:-40px 0 16px}
+  .steps h3{margin-bottom:8px}
+  .steps p{font-size:15.5px;color:var(--ink-soft)}
+
+  /* doctors */
+  .docs{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;list-style:none;margin:0;padding:0}
+  .doc{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px;display:grid;grid-template-columns:64px 1fr;gap:4px 18px}
+  .doc .av{grid-row:span 3;width:64px;height:64px;border-radius:50%;background:var(--indigo);color:var(--amber);display:grid;place-items:center;font:700 20px var(--display)}
+  .doc .role{color:var(--ink-soft);font-size:15px}
+  .doc .bio{font-size:15.5px;margin:8px 0 0}
+  .doc .reg{grid-column:1/-1;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between}
+  .doc .reg b{font-variant-numeric:tabular-nums}
+  .doc .reg a{font-weight:600}
+
+  /* your care */
+  #care{background:var(--indigo);color:#fff}
+  #care h2{color:#fff}
+  #care .head p{color:#C3C8EA}
+  .care{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14);border-radius:16px;overflow:hidden}
+  .care > div{background:var(--indigo);padding:26px}
+  .care h3{color:var(--amber);margin-bottom:10px}
+  .care p{font-size:15.5px;color:#DDE0F3;margin:0}
+  .care a{color:#fff}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:240px 240px;gap:14px}
+  .gallery figure{margin:0;overflow:hidden;border-radius:14px}
+  .gallery figure:first-child{grid-row:span 2}
+  .gallery img{width:100%;height:100%;object-fit:cover}
+  .caption{font-size:14px;color:var(--ink-soft);margin-top:14px}
+
+  /* reviews + faq */
+  .split{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+  .review-slot{border:2px dashed var(--line);border-radius:16px;padding:26px;background:var(--white);margin-top:24px}
+  .review-slot .ln{height:11px;border-radius:6px;background:#E7E9F1;margin:10px 0}
+  .review-slot .ln.s{width:60%}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:600;font-size:18px;position:relative}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";position:absolute;right:4px;top:13px;font:500 26px var(--display);color:var(--indigo)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{color:var(--ink-soft)}
+
+  /* visit */
+  #visit{background:var(--white);border-top:1px solid var(--line)}
+  .visit{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+  .visit h3{margin-bottom:12px}
+  .hours{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}
+  .hours td{padding:7px 0;border-bottom:1px solid var(--line)}
+  .hours td:last-child{text-align:right}
+  .hours tr.today td{font-weight:700;color:var(--indigo)}
+  .hours tr.today td:first-child::after{content:" (today)";font-weight:500;color:var(--ink-soft)}
+
+  /* footer */
+  footer{background:var(--indigo-ink);color:#C9CDE6;padding:72px 0 120px;font-size:15px}
+  footer .logo{color:#fff;margin-bottom:14px}
+  footer h3{color:#fff;margin-bottom:12px;font-size:17px}
+  footer a{color:#fff}
+  .foot{display:grid;grid-template-columns:1.2fr 1.3fr .8fr;gap:48px}
+  footer details{border-bottom:1px solid rgba(255,255,255,.14)}
+  footer summary{cursor:pointer;padding:10px 0;font-weight:600;color:#fff}
+  footer details p{font-size:14.5px}
+  .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);font-size:13.5px;color:#9EA4CC}
+
+  /* mobile bar */
+  .actionbar{display:none}
+
+  /* compliance checklist overlay */
+  .chk{position:relative}
+  .chk-note{display:none}
+  body.inspect .chk{outline:3px solid var(--marker);outline-offset:6px;border-radius:8px}
+  body.inspect .chk-note{display:block;position:relative;z-index:5;margin:12px 0 4px;background:var(--marker);color:var(--indigo-ink);font:500 14px/1.45 var(--text);padding:10px 12px 10px 42px;border-radius:8px;max-width:48ch;text-align:left;grid-column:1/-1}
+  body.inspect .chk-note::before{content:attr(data-n);position:absolute;left:10px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--indigo-ink);color:var(--marker);font-weight:800;font-size:12px;display:grid;place-items:center}
+  .inspect-summary{display:none}
+  body.inspect .inspect-summary{display:block;position:fixed;right:20px;bottom:20px;z-index:40;background:var(--indigo-ink);color:#fff;border:2px solid var(--marker);border-radius:14px;padding:16px 18px;max-width:320px;font-size:14px;box-shadow:0 12px 30px rgba(20,26,69,.3)}
+  .inspect-summary b{color:var(--marker)}
+  .inspect-summary button{margin-top:10px;background:var(--marker);color:var(--indigo-ink);border:0;border-radius:999px;font:inherit;font-weight:700;padding:6px 12px;cursor:pointer}
+
+  @media (max-width:1040px){
+    nav.main{display:none}
+    header.site .call{margin-left:auto}
+    .hero .wrap{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr;row-gap:40px}
+    .care{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:800px){
+    .wrap{padding:0 16px}
+    section{padding:64px 0}
+    header.site .btn{display:none}
+    .hero{padding:40px 0 56px}
+    .plan-grid{grid-template-columns:1fr}
+    .dial{position:static;order:-1;display:grid;grid-template-columns:130px 1fr;gap:14px;align-items:center;text-align:left}
+    .dial svg{max-width:130px;margin:0}
+    .dial-note{margin:0}
+    .planner{padding:20px 16px}
+    .price-notes,.visit,.foot,.split{grid-template-columns:1fr;gap:32px}
+    .docs{grid-template-columns:1fr}
+    .care{grid-template-columns:1fr}
+    .gallery{grid-template-columns:1fr 1fr;grid-template-rows:200px 140px}
+    .gallery figure:first-child{grid-column:1/-1;grid-row:auto}
+    .gallery figure:nth-child(n+4){display:none}
+    .prices thead{display:none}
+    .prices tr{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+    .prices td{border:0;padding:0}
+    .prices .svc{min-width:0}
+    .prices .incl{grid-column:1/-1}
+    .prices .t{grid-column:1/-1;width:auto;font-size:14px;color:var(--ink-soft)}
+    .prices .price{grid-row:1;grid-column:2}
+    .actionbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(243,244,248,.97);border-top:1px solid var(--line)}
+    .actionbar .btn{padding:12px}
+    body.inspect .inspect-summary{bottom:78px;left:12px;right:12px;max-width:none}
+  }
+  @media (max-width:420px){
+    header.site .call{display:none}
+    .slots{grid-template-columns:1fr}
+    .dial{grid-template-columns:110px 1fr}
+    .steps{grid-template-columns:1fr}
+    .cqc{grid-template-columns:1fr;text-align:left}
+    .cqc .rating{grid-row:auto;width:72px;height:72px;font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+<div class="demo" role="region" aria-label="About this example">
+  <div class="wrap">
+    <span>Example website for a fictional practice, built by <a href="https://asharab-portfolio.vercel.app">Asharab Hassan</a>. Names, numbers, ratings and fees are made up.</span>
+    <button class="inspect-btn" id="inspect" aria-pressed="false">Show compliance checklist</button>
+  </div>
+</div>
+
+<div class="urgent chk">
+  <div class="wrap">
+    <b>Not for emergencies.</b> If someone is seriously ill or injured, call 999. For urgent advice when we are closed, call NHS 111.
+    <span class="chk-note" data-n="1">An emergency note sits at the very top of every page, so nobody books a private appointment for chest pain or a stroke.</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Loomhouse Doctors, home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#1E2761"/><path d="M16 16V5a11 11 0 0 1 11 11z" fill="#FFB000"/><circle cx="16" cy="16" r="2.2" fill="#fff"/></svg>
+      Loomhouse Doctors
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#book">Appointments</a><a href="#prices">Prices</a><a href="#doctors">Doctors</a><a href="#care">Your care</a><a href="#faq">Questions</a>
+    </nav>
+    <a class="call" href="tel:+441614960471">0161 496 0471</a>
+    <a class="btn" href="#book">Book a doctor</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Thirty minutes with a doctor who knows your name.</h1>
+        <p class="lede">A private GP clinic in Spinningfields, Manchester. Same-day appointments, a named doctor you can see again, and the price on screen before you book.</p>
+        <div class="ctas"><a class="btn amber" href="#book">Find a time</a><a class="btn line" href="#prices">See all prices</a></div>
+
+        <div class="cqc chk" aria-label="Care Quality Commission rating">
+          <div class="rating">Good</div>
+          <div class="who">Care Quality Commission, overall rating</div>
+          <div class="what">Rated Good</div>
+          <div class="when">Inspected <time datetime="2026-03-14">14 March 2026</time>. <a href="https://www.cqc.org.uk/" rel="noopener">See the report on the CQC website</a></div>
+          <div class="demo-tag">Demo placeholder. A live site places CQC's own rating widget here, which updates by itself.</div>
+          <span class="chk-note" data-n="2">The latest CQC rating, inspection date and a link to the CQC profile are on the homepage, where Regulation 20A requires them. The same widget goes on every page that describes services.</span>
+        </div>
+      </div>
+
+      <form class="planner" id="book" aria-labelledby="book-title" onsubmit="return false">
+        <h2 id="book-title">What do you need today?</h2>
+        <p class="sub">Pick one. You see the time, the price and the next free slots before you give us any details.</p>
+        <div class="plan-grid">
+          <fieldset>
+            <legend>Type of appointment</legend>
+            <div class="needs">
+              <label class="need"><input type="radio" name="need" value="gp15" checked><span><b>One problem, in person</b><em>GP, 15 minutes</em><span class="p">£85</span></span></label>
+              <label class="need"><input type="radio" name="need" value="gp30"><span><b>Several problems, or more time</b><em>GP, 30 minutes</em><span class="p">£145</span></span></label>
+              <label class="need"><input type="radio" name="need" value="video"><span><b>Video call with a GP</b><em>From home, 15 minutes</em><span class="p">£65</span></span></label>
+              <label class="need"><input type="radio" name="need" value="bloods"><span><b>Blood test</b><em>Nurse, 10 minutes, plus lab fee</em><span class="p">£35</span></span></label>
+              <label class="need"><input type="radio" name="need" value="travel"><span><b>Travel vaccines</b><em>Nurse, 20 minutes, plus vaccines</em><span class="p">£40</span></span></label>
+              <label class="need"><input type="radio" name="need" value="check"><span><b>Full health check</b><em>GP and nurse, 60 minutes</em><span class="p">£295</span></span></label>
+            </div>
+          </fieldset>
+          <div class="dial" aria-live="polite">
+            <svg viewBox="0 0 200 200" role="img" aria-labelledby="dial-label">
+              <title id="dial-label">15 minutes, £85</title>
+              <circle cx="100" cy="100" r="84" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16"/>
+              <g id="ticks" stroke="rgba(255,255,255,.35)" stroke-width="2"></g>
+              <circle class="arc" id="arc" cx="100" cy="100" r="84" fill="none" stroke="#FFB000" stroke-width="16" stroke-linecap="butt" transform="rotate(-90 100 100)" stroke-dasharray="527.79" stroke-dashoffset="395.84"/>
+              <text class="mins" id="d-mins" x="100" y="96" text-anchor="middle">15</text>
+              <text class="unit" x="100" y="114" text-anchor="middle">minutes</text>
+              <text class="price" id="d-price" x="100" y="146" text-anchor="middle">£85</text>
+            </svg>
+            <p class="dial-note" id="d-note">The whole appointment is yours. Running over is never added to the bill.</p>
+          </div>
+        </div>
+        <div class="slots-wrap">
+          <h3 id="slots-title">Next free times</h3>
+          <div class="slots" id="slots" role="group" aria-labelledby="slots-title"></div>
+        </div>
+        <button class="btn amber" id="book-btn" disabled>Choose a time to continue</button>
+        <p class="confirm" id="confirm" role="status" aria-live="polite"></p>
+        <p class="fine">Free to cancel up to 24 hours before. <a href="#prices">Cancellation policy</a></p>
+      </form>
+    </div>
+  </div>
+
+  <section id="prices">
+    <div class="wrap">
+      <div class="head">
+        <h2>Every price, including what it covers</h2>
+        <p class="muted">You pay after your appointment. No membership, no joining fee and no charge for anything we have not told you about first.</p>
+      </div>
+      <div class="chk">
+        <table class="prices">
+          <thead><tr><th scope="col">Service</th><th scope="col">What is included</th><th scope="col">Time</th><th scope="col" style="text-align:right">Price</th></tr></thead>
+          <tbody>
+            <tr><td class="svc">GP appointment, 15 minutes</td><td class="incl">One problem. Examination, advice, any prescription or referral letter written during the appointment.</td><td class="t">15 min<span class="bar"><i style="width:25%"></i></span></td><td class="price">£85</td></tr>
+            <tr><td class="svc">GP appointment, 30 minutes</td><td class="incl">Several problems or a longer conversation, with the same things included.</td><td class="t">30 min<span class="bar"><i style="width:50%"></i></span></td><td class="price">£145</td></tr>
+            <tr><td class="svc">Video consultation</td><td class="incl">With a GP from home. Prescriptions sent to a pharmacy of your choice. Not suitable for anything that needs an examination.</td><td class="t">15 min<span class="bar"><i style="width:25%"></i></span></td><td class="price">£65</td></tr>
+            <tr><td class="svc">Blood test</td><td class="incl">Sample taken by our nurse. Laboratory fee depends on the test, from £30, and is confirmed before the sample is taken. Results explained by a GP.</td><td class="t">10 min<span class="bar"><i style="width:17%"></i></span></td><td class="price">£35 + lab</td></tr>
+            <tr><td class="svc">Private prescription</td><td class="incl">Written in an appointment: no extra charge. Repeat of a medicine we already prescribe, without an appointment. Medicines are paid for at the pharmacy.</td><td class="t">None</td><td class="price">£20</td></tr>
+            <tr><td class="svc">Referral letter</td><td class="incl">Written in an appointment: no extra charge. A separate letter after a past appointment, sent within 2 working days.</td><td class="t">None</td><td class="price">£35</td></tr>
+            <tr><td class="svc">Full health check</td><td class="incl">An hour with a GP and nurse. Blood tests for cholesterol, diabetes, liver, kidney and thyroid, ECG, and a written report.</td><td class="t">60 min<span class="bar"><i style="width:100%"></i></span></td><td class="price">£295</td></tr>
+            <tr><td class="svc">Travel consultation</td><td class="incl">Nurse checks your route and history and gives a written plan. Taken off the price if you have your vaccines here.</td><td class="t">20 min<span class="bar"><i style="width:33%"></i></span></td><td class="price">£40</td></tr>
+            <tr><td class="svc">Travel vaccines</td><td class="incl">Per dose. Hepatitis A £60, typhoid £50, rabies £85, yellow fever £80 (includes certificate).</td><td class="t">Per dose</td><td class="price">from £50</td></tr>
+          </tbody>
+        </table>
+        <span class="chk-note" data-n="3">Prices are listed in full with what each one includes, including the costs people miss: lab fees, prescription fees and letters.</span>
+      </div>
+      <div class="price-notes">
+        <div class="chk">
+          <h3>Cancelling or moving</h3>
+          <p>Free up to 24 hours before your appointment. Within 24 hours we charge half the fee. If you miss the appointment without telling us, we charge the full fee. We waive this for illness or emergencies.</p>
+          <span class="chk-note" data-n="4">The cancellation policy is next to the prices, not hidden in terms and conditions.</span>
+        </div>
+        <div>
+          <h3>Paying</h3>
+          <p>Card or Apple Pay after your appointment. We give you an itemised receipt you can send to your insurer.</p>
+        </div>
+        <div>
+          <h3>Health insurance</h3>
+          <p>Many insurers cover private GP visits. Check your policy first, as we cannot bill most insurers directly.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head">
+        <h2>How an appointment works</h2>
+        <p class="muted">From booking to results, usually within a week.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Book online or by phone</h3><p>Choose the time and doctor. You get a text confirming the price and how to find us.</p></li>
+        <li><h3>See your doctor</h3><p>We run to time. If we are more than ten minutes late, we tell you by text.</p></li>
+        <li><h3>Leave with a plan</h3><p>Any prescription, test or referral is arranged before you go, with a written summary by email.</p></li>
+        <li><h3>Results and follow-up</h3><p>Your doctor calls you with results, usually within two working days. A follow-up within 14 days is half price.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="doctors">
+    <div class="wrap">
+      <div class="head">
+        <h2>The doctors and nurse you will see</h2>
+        <p class="muted">Everyone who treats you is listed here with their registration number, so you can check it yourself.</p>
+      </div>
+      <div class="chk">
+        <ul class="docs">
+          <li class="doc"><div class="av" aria-hidden="true">HO</div><h3>Dr Hannah Osei-Mensah</h3><div class="role">GP and medical director</div><p class="bio">MBChB, University of Manchester, 2009. MRCGP, 2014. Interest in long-term conditions and heart health.</p>
+            <div class="reg"><span>GMC no. <b>0000001</b>, on the GP register</span><a href="https://www.gmc-uk.org/registration-and-licensing/the-medical-register" rel="noopener">Check on the GMC register</a></div></li>
+          <li class="doc"><div class="av" aria-hidden="true">DK</div><h3>Dr Daniel Kirkby</h3><div class="role">GP</div><p class="bio">MBBS, Newcastle University, 2012. MRCGP, 2017. Interest in sports injuries and men's health.</p>
+            <div class="reg"><span>GMC no. <b>0000002</b>, on the GP register</span><a href="https://www.gmc-uk.org/registration-and-licensing/the-medical-register" rel="noopener">Check on the GMC register</a></div></li>
+          <li class="doc"><div class="av" aria-hidden="true">FS</div><h3>Dr Farah Siddiqui</h3><div class="role">GP</div><p class="bio">MBChB, University of Leeds, 2013. MRCGP, 2018. DFSRH. Interest in women's health and menopause.</p>
+            <div class="reg"><span>GMC no. <b>0000003</b>, on the GP register</span><a href="https://www.gmc-uk.org/registration-and-licensing/the-medical-register" rel="noopener">Check on the GMC register</a></div></li>
+          <li class="doc"><div class="av" aria-hidden="true">MB</div><h3>Megan Brennan</h3><div class="role">Practice nurse</div><p class="bio">BSc Adult Nursing, University of Salford, 2015. Travel health and immunisation certificate.</p>
+            <div class="reg"><span>NMC PIN <b>00A0000E</b></span><a href="https://www.nmc.org.uk/registration/search-the-register/" rel="noopener">Check on the NMC register</a></div></li>
+        </ul>
+        <span class="chk-note" data-n="5">Each doctor shows a GMC number, confirms they are on the GP register and links to the GMC's medical register. The nurse shows an NMC PIN. "Interest in" is used rather than "specialist", which is reserved for doctors on the specialist register.</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="care">
+    <div class="wrap">
+      <div class="head">
+        <h2>How we look after you</h2>
+        <p>What you can expect from us, and what we ask of you, in plain terms.</p>
+      </div>
+      <div class="care">
+        <div class="chk"><h3>A chaperone, whenever you want one</h3><p>You can ask for a trained chaperone for any examination, at no cost. We always offer one for intimate examinations. If none is free, we rebook you at no charge.</p><span class="chk-note" data-n="6">Chaperone policy stated up front, including what happens if one is not available.</span></div>
+        <div class="chk"><h3>Nothing without your consent</h3><p>Your doctor explains what they suggest, the other options and the risks, and checks you agree before any examination, test or treatment. You can change your mind at any point.</p><span class="chk-note" data-n="7">Explains how consent is sought, in line with GMC guidance on decision making and consent.</span></div>
+        <div class="chk"><h3>Keeping your NHS GP informed</h3><p>With your permission, we send your NHS GP a summary of your appointment and any medicines we prescribe. If you would rather we did not, tell us. For some medicines we can only prescribe if we can share this.</p><span class="chk-note" data-n="8">Sets out when information is shared with the patient's NHS GP, and why some prescribing depends on it.</span></div>
+        <div class="chk"><h3>Safeguarding</h3><p>All our staff are trained to recognise when a child or adult may be at risk. If we are worried about someone's safety, we may share information with the right services, and we will usually tell you first.</p><span class="chk-note" data-n="9">A safeguarding statement, which CQC expects every registered provider to have in place.</span></div>
+        <div><h3>Children</h3><p>We see children from one year old. Under-16s come with a parent or guardian, and we talk to them directly too.</p></div>
+        <div><h3>Your records</h3><p>Your notes are kept securely and you can ask for a copy at any time, free of charge. Read our <a href="#privacy">privacy notice</a>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="inside">
+    <div class="wrap">
+      <div class="head"><h2>Inside the clinic</h2></div>
+      <div class="gallery">
+        <figure><img src="https://images.unsplash.com/photo-1758691462878-6edc3d3da1be?w=1200&q=70&auto=format&fit=crop" alt="A doctor in a white coat talking with a patient across a desk in a consulting room" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1665231795856-769fb08a90bc?w=700&q=70&auto=format&fit=crop" alt="A quiet treatment room with an examination couch and a sink" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1615461066159-fea0960485d5?w=700&q=70&auto=format&fit=crop" alt="A healthcare worker in gloves taking a blood sample from a patient's arm" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1700832082200-af7deeb63d9b?w=700&q=70&auto=format&fit=crop" alt="A stethoscope and blood pressure gauge on a white sheet" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1758691463198-dc663b8a64e4?w=700&q=70&auto=format&fit=crop" alt="A doctor writing notes while a patient sits opposite" loading="lazy"></figure>
+      </div>
+      <p class="caption">Example photos. A live site uses photographs of the clinic's own rooms and team.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap split">
+      <div>
+        <h2>What patients say</h2>
+        <p class="muted" style="margin-top:16px">On a live site, the clinic's own Google rating and latest reviews appear here and update by themselves. We never write or copy reviews.</p>
+        <div class="review-slot" aria-label="Space for the clinic's Google reviews">
+          <strong>Your Google reviews</strong>
+          <div class="ln"></div><div class="ln"></div><div class="ln s"></div>
+          <div class="ln" style="margin-top:20px"></div><div class="ln s"></div>
+        </div>
+      </div>
+      <div class="faq">
+        <h2 style="margin-bottom:24px">Questions we are asked most</h2>
+        <details><summary>Do I need to be registered with you?</summary><p>No. Anyone can book, whether or not you have an NHS GP. Bring photo ID to your first appointment.</p></details>
+        <details><summary>Can you see me today?</summary><p>Usually, yes. We keep appointments free each day for people who need to be seen the same day. The booking panel above shows the next free times.</p></details>
+        <details><summary>Will my NHS GP know I came here?</summary><p>Only if you agree. We recommend it, so your records stay complete, and for some medicines it is required before we can prescribe.</p></details>
+        <details><summary>Can you refer me to a specialist?</summary><p>Yes. We write a referral letter during your appointment at no extra charge, to a private specialist or back to your NHS GP for an NHS referral.</p></details>
+        <details><summary>Can I get a fit note or a medical report?</summary><p>Yes, after an appointment if your doctor agrees it is right. Letters and reports outside an appointment are £35.</p></details>
+        <details><summary>Is there step-free access?</summary><p>Yes. The clinic is on the ground floor with a lift from the car park, an accessible toilet and a hearing loop at reception.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <h2 style="margin-bottom:40px">Finding us</h2>
+      <div class="visit">
+        <div class="chk">
+          <h3>Address and contact</h3>
+          <p>Loomhouse Doctors<br>4 Spindle Row, Spinningfields<br>Manchester M3 0ZZ</p>
+          <p><a href="tel:+441614960471">0161 496 0471</a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+          <span class="chk-note" data-n="10">Clinic name, full address, phone number and email on the page.</span>
+        </div>
+        <div>
+          <h3>Opening hours</h3>
+          <table class="hours" id="hours">
+            <tr data-d="1"><td>Monday</td><td>8am to 8pm</td></tr>
+            <tr data-d="2"><td>Tuesday</td><td>8am to 8pm</td></tr>
+            <tr data-d="3"><td>Wednesday</td><td>8am to 8pm</td></tr>
+            <tr data-d="4"><td>Thursday</td><td>8am to 8pm</td></tr>
+            <tr data-d="5"><td>Friday</td><td>8am to 6pm</td></tr>
+            <tr data-d="6"><td>Saturday</td><td>9am to 2pm</td></tr>
+            <tr data-d="0"><td>Sunday</td><td>Closed</td></tr>
+          </table>
+          <p class="muted" style="font-size:15px;margin-top:12px" id="open-now"></p>
+        </div>
+        <div>
+          <h3>Getting here</h3>
+          <p>Five minutes' walk from Deansgate-Castlefield tram stop and Salford Central station. Paid parking under the building, with two accessible bays.</p>
+          <p>When we are closed, call NHS 111 for urgent advice, or 999 in an emergency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo">Loomhouse Doctors</div>
+        <p class="chk">Registered with the Care Quality Commission. Overall rating: Good, inspected 14 March 2026. <a href="https://www.cqc.org.uk/" rel="noopener">View our CQC profile</a>.
+          <span class="chk-note" data-n="11">States CQC registration and repeats the rating with a link to the CQC profile on every page, as Regulation 20A asks.</span></p>
+        <p>Our doctors are registered with the <a href="https://www.gmc-uk.org/registration-and-licensing/the-medical-register" rel="noopener">General Medical Council</a> and our nurse with the <a href="https://www.nmc.org.uk/" rel="noopener">Nursing and Midwifery Council</a>.</p>
+      </div>
+      <div class="chk">
+        <h3>Complaints</h3>
+        <details><summary>Tell us first</summary><p>Speak to our practice manager in person, by phone or by email at hello@example.com. We acknowledge every complaint within 3 working days and aim to give you a full written answer within 20 working days.</p></details>
+        <details><summary>If you are not happy with our answer</summary><p>We subscribe to the <a href="https://iscas.cedr.com/" rel="noopener">Independent Sector Complaints Adjudication Service (ISCAS)</a>, which can review how we handled your complaint. Ask us for a referral, or contact ISCAS within 6 months of our final answer.</p></details>
+        <details><summary>Why not the NHS Ombudsman?</summary><p>The Parliamentary and Health Service Ombudsman only covers NHS-funded care. Private appointments you pay for yourself go to ISCAS instead. You can also tell the <a href="https://www.cqc.org.uk/" rel="noopener">CQC</a> about your experience, although it does not resolve individual complaints.</p></details>
+        <span class="chk-note" data-n="12">The complaints route is complete: the clinic first, then independent review by ISCAS. It says plainly that the NHS Ombudsman does not cover self-funded private care.</span>
+      </div>
+      <div class="chk" id="privacy">
+        <h3>Policies</h3>
+        <p><a href="#privacy">Privacy notice</a><br><a href="#privacy">Cookie settings</a><br><a href="#care">Chaperone policy</a><br><a href="#care">Safeguarding</a><br><a href="#privacy">Accessibility</a></p>
+        <p style="font-size:13px;color:#9EA4CC">We use only essential cookies unless you agree to more. Registered with the ICO, no. ZA000000.</p>
+        <span class="chk-note" data-n="13">Privacy notice, cookie controls and ICO registration, because health data is special category data under UK GDPR.</span>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Loomhouse Doctors Ltd. Registered in England, company no. 00000000. 4 Spindle Row, Manchester M3 0ZZ.</span>
+      <span>Example photography from Unsplash. Website last updated <time datetime="2026-11-30">30 November 2026</time>.</span>
+    </div>
+  </div>
+</footer>
+
+<div class="actionbar" aria-label="Quick actions">
+  <a class="btn line" href="tel:+441614960471">Call</a>
+  <a class="btn" href="#book">Book a doctor</a>
+</div>
+
+<div class="inspect-summary" role="status" aria-live="polite">
+  <b>13 compliance items</b> marked in green: emergency note, CQC rating and registration, full prices and cancellation policy, GMC and NMC numbers, chaperones, consent, sharing with your NHS GP, safeguarding, contact details, the complaints route to ISCAS, and privacy.
+  <br><button type="button" id="inspect-off">Hide checklist</button>
+</div>
+
+<script>
+  const ib = document.getElementById('inspect');
+  const setInspect = on => { document.body.classList.toggle('inspect', on); ib.setAttribute('aria-pressed', on); ib.textContent = on ? 'Hide compliance checklist' : 'Show compliance checklist'; };
+  ib.addEventListener('click', () => setInspect(!document.body.classList.contains('inspect')));
+  document.getElementById('inspect-off').addEventListener('click', () => setInspect(false));
+
+  /* opening hours */
+  const hours = { 0:null, 1:[8,20], 2:[8,20], 3:[8,20], 4:[8,20], 5:[8,18], 6:[9,14] };
+  const now = new Date(), d = now.getDay(), h = now.getHours() + now.getMinutes() / 60;
+  document.querySelector(`#hours tr[data-d="${d}"]`)?.classList.add('today');
+  const fmt = x => { const hh = Math.floor(x), mm = Math.round((x % 1) * 60); const h12 = hh > 12 ? hh - 12 : hh; return h12 + (mm ? '.' + String(mm).padStart(2, '0') : '') + (hh >= 12 ? 'pm' : 'am'); };
+  const today = hours[d];
+  document.getElementById('open-now').textContent = today && h < today[1] ? (h < today[0] ? `Opens today at ${fmt(today[0])}.` : `Open now, until ${fmt(today[1])}.`) : 'Closed now. For urgent advice call NHS 111.';
+
+  /* dial ticks */
+  const ticks = document.getElementById('ticks');
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * Math.PI * 2, r1 = i % 3 ? 70 : 66, r2 = 74;
+    const l = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    l.setAttribute('x1', 100 + Math.sin(a) * r1); l.setAttribute('y1', 100 - Math.cos(a) * r1);
+    l.setAttribute('x2', 100 + Math.sin(a) * r2); l.setAttribute('y2', 100 - Math.cos(a) * r2);
+    ticks.appendChild(l);
+  }
+
+  /* services */
+  const services = {
+    gp15:  { name:'GP appointment, 15 minutes', mins:15, price:'£85',  who:'gp', note:'The whole appointment is yours. Running over is never added to the bill.' },
+    gp30:  { name:'GP appointment, 30 minutes', mins:30, price:'£145', who:'gp', note:'Time for more than one problem, without being rushed.' },
+    video: { name:'Video consultation',          mins:15, price:'£65',  who:'gp', video:true, note:'Prescriptions go to a pharmacy near you.' },
+    bloods:{ name:'Blood test',                  mins:10, price:'£35',  who:'nurse', note:'Plus a lab fee from £30, confirmed before the sample is taken.' },
+    travel:{ name:'Travel consultation',         mins:20, price:'£40',  who:'nurse', note:'Vaccines are extra, per dose. See the price list.' },
+    check: { name:'Full health check',           mins:60, price:'£295', who:'both', note:'An hour with a GP and nurse, with a written report.' }
+  };
+  const gps = ['Dr Osei-Mensah', 'Dr Kirkby', 'Dr Siddiqui'];
+  const C = 2 * Math.PI * 84;
+  const arc = document.getElementById('arc');
+  arc.setAttribute('stroke-dasharray', C.toFixed(2));
+
+  const slotsEl = document.getElementById('slots'), btn = document.getElementById('book-btn'), confirmEl = document.getElementById('confirm');
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  let current = 'gp15', chosen = null;
+
+  function nextSlots(svc) {
+    const out = [];
+    let seed = svc.mins;
+    for (let add = 0; out.length < 4 && add < 10; add++) {
+      const day = new Date(); day.setDate(day.getDate() + add);
+      const oh = hours[day.getDay()]; if (!oh) continue;
+      const end = svc.video ? oh[1] + 1 : oh[1];
+      for (let t = oh[0] + .5 + (seed % 4) * .25; t + svc.mins / 60 <= end && out.length < 4; t += 1.75 + (seed % 3) * .5) {
+        seed += 7;
+        if (add === 0 && t <= h + .5) continue;
+        const label = (add === 0 ? 'Today' : add === 1 ? 'Tomorrow' : days[day.getDay()] + ' ' + day.getDate()) + ', ' + fmt(Math.round(t * 4) / 4);
+        const who = svc.who === 'nurse' ? 'Megan Brennan, nurse' : svc.who === 'both' ? gps[seed % 3] + ' and nurse' : gps[seed % 3];
+        out.push({ label, who });
+      }
+    }
+    return out;
+  }
+
+  function render() {
+    const svc = services[current];
+    chosen = null; btn.disabled = true; btn.textContent = 'Choose a time to continue'; confirmEl.textContent = '';
+    arc.setAttribute('stroke-dashoffset', (C * (1 - svc.mins / 60)).toFixed(2));
+    document.getElementById('d-mins').textContent = svc.mins;
+    document.getElementById('d-price').textContent = svc.price;
+    document.getElementById('d-note').textContent = svc.note;
+    document.getElementById('dial-label').textContent = `${svc.mins} minutes, ${svc.price}`;
+    slotsEl.innerHTML = '';
+    nextSlots(svc).forEach(s => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = `${s.label}<small>${s.who}</small>`;
+      b.addEventListener('click', () => {
+        slotsEl.querySelectorAll('.slot').forEach(x => x.setAttribute('aria-pressed', 'false'));
+        b.setAttribute('aria-pressed', 'true'); chosen = s; btn.disabled = false; btn.textContent = `Book ${s.label.toLowerCase().startsWith('today') ? 'today' : 'this time'} for ${svc.price}`; confirmEl.textContent = '';
+      });
+      slotsEl.appendChild(b);
+    });
+  }
+  document.querySelectorAll('input[name="need"]').forEach(r => r.addEventListener('change', () => { current = r.value; render(); }));
+  btn.addEventListener('click', () => {
+    if (!chosen) return;
+    const svc = services[current];
+    confirmEl.textContent = `Booked: ${svc.name} with ${chosen.who}, ${chosen.label}, ${svc.price}. On a live site you would add your details next and get a text to confirm.`;
+    btn.textContent = 'Booked'; btn.disabled = true;
+  });
+  render();
+</script>
+</body>
+</html>

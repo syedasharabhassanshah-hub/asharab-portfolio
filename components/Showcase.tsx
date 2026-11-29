@@ -33,6 +33,62 @@ const examples: Example[] = [
     swatch: ["#f3f5f4", "#b4545e"],
   },
   {
+    slug: "private-gp",
+    trade: "Private GP clinic",
+    name: "Loomhouse Doctors",
+    town: "Manchester",
+    idea: "Shows the price and the next free doctor before you give any details.",
+    points: [
+      "Price-first booking with live slots",
+      "CQC rating on the homepage, as CQC requires",
+      "Every doctor's GMC number, linked to the register",
+    ],
+    height: 7261,
+    swatch: ["#1e2761", "#ffb000"],
+  },
+  {
+    slug: "physiotherapy",
+    trade: "Physiotherapy",
+    name: "Gorsedge Physiotherapy",
+    town: "Bristol",
+    idea: "Pick what you want to get back to and see a typical plan, week by week.",
+    points: [
+      "Recovery plan with sessions and total cost",
+      "Self-referral and insurers explained plainly",
+      "HCPC numbers for every physio",
+    ],
+    height: 8928,
+    swatch: ["#12313a", "#e3a512"],
+  },
+  {
+    slug: "chiropractic",
+    trade: "Chiropractic",
+    name: "Larchmoor Chiropractic",
+    town: "Leeds",
+    idea: "Tap where it hurts and see what a chiropractor can, and can't, help with.",
+    points: [
+      "Body map that leads straight to booking",
+      "Only claims the ASA accepts",
+      "Red-flag advice and GCC registration on show",
+    ],
+    height: 7043,
+    swatch: ["#1f1d45", "#0a7468"],
+  },
+  {
+    slug: "gp-surgery",
+    trade: "NHS GP surgery",
+    name: "Larkhollow Medical Practice",
+    town: "Bristol",
+    idea: "Asks what you need today and sends you to the right place first time.",
+    points: [
+      "Online consultation open 8am to 6.30pm",
+      "NHS App, Pharmacy First and 111 signposted",
+      "CQC rating, accessibility and complaints route",
+    ],
+    height: 8113,
+    swatch: ["#0d5c4b", "#eef2f1"],
+  },
+  {
     slug: "electrician",
     trade: "Electrician",
     name: "Brightwell Electrical",
@@ -131,7 +187,7 @@ export default function Showcase() {
       <div className="mx-auto max-w-[86rem] px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <h2 className="type-section">Seven businesses, seven different sites</h2>
+            <h2 className="type-section">Eleven businesses, eleven different sites</h2>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted">
               No template with the colours swapped. Each example below was
               designed around how that business actually wins work. They are for
@@ -168,7 +224,7 @@ export default function Showcase() {
                   aria-selected={selected}
                   aria-controls="example-panel"
                   onClick={() => setActive(index)}
-                  className={`group min-w-[15.5rem] shrink-0 snap-start rounded-xl border p-5 text-left transition-colors duration-300 lg:min-w-0 ${
+                  className={`group min-w-[15.5rem] shrink-0 snap-start rounded-xl border p-5 text-left lg:py-4 transition-colors duration-300 lg:min-w-0 ${
                     selected
                       ? "border-signal/70 bg-ink-raised"
                       : "border-ink-line hover:border-bone/30"
@@ -188,7 +244,7 @@ export default function Showcase() {
                   </span>
                   <span
                     className={`mt-3 block text-sm leading-relaxed ${
-                      selected ? "text-bone/80" : "text-muted"
+                      selected ? "text-bone/80" : "text-muted lg:hidden"
                     }`}
                   >
                     {example.idea}
@@ -218,7 +274,7 @@ export default function Showcase() {
             id="example-panel"
             role="tabpanel"
             aria-labelledby={`example-tab-${current.slug}`}
-            className="lg:col-span-8"
+            className="lg:sticky lg:top-24 lg:col-span-8 lg:self-start"
           >
             <div className="overflow-hidden rounded-xl border border-ink-line bg-ink-raised shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
               <div className="flex items-center gap-3 border-b border-ink-line px-4 py-2.5">

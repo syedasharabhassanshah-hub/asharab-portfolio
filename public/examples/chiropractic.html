@@ -1,0 +1,751 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larchmoor Chiropractic, Leeds (example website)</title>
+<meta name="description" content="Example website for a fictional chiropractic clinic in Chapel Allerton, Leeds, built to follow ASA advertising rules and General Chiropractic Council standards.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3F5F9; --surface:#FFFFFF; --ink:#1F1D45; --ink-soft:#55547A; --line:#D8DBE6;
+    --teal:#0A7468; --teal-deep:#06564E; --teal-tint:#E3F2EF; --lilac:#E2DEF8; --lilac-deep:#C9C2F0;
+    --urgent:#A8231B; --urgent-tint:#FCEEEC; --marker:#F4D23C;
+    --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+    --r-s:10px; --r-l:20px; --wrap:1200px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+  body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+  @media (max-width:520px){.wrap{padding:0 16px}}
+  h1,h2,h3{margin:0;line-height:1.05;font-family:var(--display)}
+  h1,h2{font-weight:700;font-variation-settings:"wdth" 78;letter-spacing:-.01em}
+  h2{font-size:clamp(34px,4.6vw,56px);max-width:20ch}
+  h3{font-size:21px;font-weight:650;letter-spacing:-.005em}
+  p{margin:0 0 1em;max-width:64ch}
+  .muted{color:var(--ink-soft)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:12px;padding:13px 22px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;background:var(--teal);color:#fff;white-space:nowrap}
+  .btn:hover{background:var(--teal-deep)}
+  .btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+  .btn.line:hover{background:var(--ink);color:#fff}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* demo banner */
+  .demo{background:var(--ink);color:#E6E5F3;font-size:14px}
+  .demo .wrap{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+  .demo a{color:#fff;font-weight:700}
+  .inspect-btn{appearance:none;border:2px solid var(--marker);background:transparent;color:var(--marker);font:inherit;font-weight:700;padding:5px 14px;border-radius:999px;cursor:pointer}
+  .inspect-btn[aria-pressed="true"]{background:var(--marker);color:var(--ink)}
+
+  /* header */
+  header.site{background:rgba(243,245,249,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+  header.site .wrap{display:flex;align-items:center;gap:28px;height:72px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;font-variation-settings:"wdth" 82;font-size:25px;letter-spacing:-.01em;white-space:nowrap}
+  nav.main{display:flex;gap:24px;margin-left:auto;font-size:15px}
+  nav.main a{text-decoration:none;color:var(--ink-soft)}
+  nav.main a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+  .call{font-weight:700;text-decoration:none;white-space:nowrap}
+
+  .strip{border-bottom:1px solid var(--line);font-size:15px;background:var(--surface)}
+  .strip .wrap{display:flex;flex-wrap:wrap;gap:6px 32px;padding-top:10px;padding-bottom:10px}
+  .tick{display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px}
+
+  /* hero */
+  .hero{padding:52px 0 88px}
+  .hero .wrap{display:grid;grid-template-columns:.9fr 1.3fr;gap:48px;align-items:start}
+  .hero h1{font-size:clamp(54px,8vw,118px);line-height:.9;letter-spacing:-.02em;font-variation-settings:"wdth" 75;max-width:7ch;margin-top:8px}
+  .hero .lede{font-size:20px;margin:28px 0 28px;color:var(--ink-soft);max-width:36ch}
+  .hero .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-photo{margin-top:40px;border-radius:var(--r-l);overflow:hidden;aspect-ratio:5/4}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+
+  /* body map */
+  .map{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:28px;display:grid;grid-template-columns:minmax(190px,250px) 1fr;gap:28px}
+  .map-intro{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .map-intro h2{font-size:28px;font-variation-settings:"wdth" 85}
+  .map-intro p{margin:0;font-size:15px;color:var(--ink-soft)}
+  .figure{position:relative;aspect-ratio:1/2;width:100%;border-radius:16px;
+    background-color:#F7F8FC;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:12.5% 6.25%;background-position:-1px -1px}
+  .figure svg{position:absolute;inset:0;width:100%;height:100%}
+  .body-shape{fill:var(--lilac)}
+  .plumb{stroke:var(--ink-soft);stroke-width:.8;stroke-dasharray:3 3;opacity:.55}
+  .v{fill:var(--ink);opacity:.28;transition:fill .25s,opacity .25s}
+  .v.on{fill:var(--teal);opacity:1}
+  .halo{fill:var(--teal);opacity:0;transition:opacity .3s,cx .35s,cy .35s,r .35s}
+  .halo.on{opacity:.16}
+  .dot{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:2.5px solid var(--ink);background:var(--surface);cursor:pointer;padding:0}
+  .dot::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .2s}
+  .dot:hover::after{transform:scale(.6)}
+  .dot.on{border-color:var(--teal)}
+  .dot.on::after{background:var(--teal);transform:scale(1)}
+  @media (prefers-reduced-motion:no-preference){
+    .v{animation:rise .5s both;animation-delay:calc(var(--i) * 28ms)}
+    @keyframes rise{from{opacity:0;transform:translateY(4px)}}
+  }
+  .areas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+  .area{font:inherit;font-size:15px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+  .area:hover{border-color:var(--ink)}
+  .area[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+  .panel{border-top:1px solid var(--line);padding-top:20px;min-height:300px}
+  .panel h3{font-size:30px;font-weight:700;font-variation-settings:"wdth" 80;margin-bottom:12px}
+  .panel ul{margin:0 0 18px;padding-left:20px}
+  .panel li{margin-bottom:6px}
+  .panel .lead{font-weight:700;margin-bottom:8px}
+  .elsewhere{background:var(--urgent-tint);border-left:4px solid var(--urgent);border-radius:0 var(--r-s) var(--r-s) 0;padding:12px 14px;font-size:15px;margin-bottom:18px}
+  .elsewhere b{color:var(--urgent)}
+  .empty{color:var(--ink-soft)}
+  .empty p{max-width:34ch}
+  @media (max-width:1040px){.hero .wrap{grid-template-columns:1fr}.hero h1{max-width:12ch}.hero-photo{display:none}}
+  @media (max-width:640px){
+    .hero{padding:28px 0 56px}
+    .map{grid-template-columns:118px 1fr;padding:18px;gap:16px;border-radius:20px}
+    .map-intro h2{font-size:24px}
+    .dot{width:22px;height:22px;margin:-11px 0 0 -11px}
+    .map-side{display:contents}
+    .figure{grid-column:1;grid-row:2}
+    .areas{grid-column:2;grid-row:2;align-self:center;margin:0}
+    .panel{grid-column:1/-1;grid-row:3;min-height:0}
+  }
+
+  section{padding:92px 0}
+  section+section{border-top:1px solid var(--line)}
+  .head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px;flex-wrap:wrap}
+  .head p{margin:0;max-width:46ch}
+
+  /* scope */
+  .scope{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .scope > div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:30px}
+  .scope ul{margin:16px 0 0;padding:0;list-style:none;columns:2;column-gap:28px}
+  .scope li{break-inside:avoid;padding:6px 0 6px 24px;position:relative;font-size:16px}
+  .scope li::before{content:"";position:absolute;left:0;top:13px;width:12px;height:4px;border-radius:2px;background:var(--teal)}
+  .scope .not li::before{background:var(--ink-soft);height:2px;top:14px}
+  .urgent{grid-column:1/-1;background:var(--urgent-tint)!important;border-color:#F0C9C4!important;display:grid;grid-template-columns:1fr 1.4fr;gap:28px;align-items:start}
+  .urgent h3{color:var(--urgent);font-size:26px;font-variation-settings:"wdth" 82}
+  .urgent ul{columns:1;margin:0}
+  .urgent li::before{background:var(--urgent)}
+  @media (max-width:900px){.scope{grid-template-columns:1fr}.urgent{grid-template-columns:1fr;gap:12px}}
+  @media (max-width:520px){.scope ul{columns:1}.scope > div{padding:22px}}
+
+  /* first visit */
+  .visit-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;list-style:none;margin:0;padding:0;counter-reset:step}
+  .visit-steps li{padding:22px 24px 0 0;counter-increment:step;position:relative}
+  .visit-steps li::before{content:counter(step);display:block;font-family:var(--display);font-weight:700;font-variation-settings:"wdth" 75;font-size:64px;line-height:1;color:var(--lilac-deep);margin-bottom:10px}
+  .visit-steps .time{font-size:14px;color:var(--teal);font-weight:700;margin:8px 0 6px}
+  .visit-steps p{font-size:16px;color:var(--ink-soft)}
+  .consent{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:36px}
+  .consent > div{background:var(--teal-tint);border-radius:var(--r-l);padding:26px 28px}
+  .consent h3{margin-bottom:8px}
+  .consent p{margin:0;font-size:16px}
+  @media (max-width:900px){.visit-steps{grid-template-columns:1fr 1fr;row-gap:28px}.consent{grid-template-columns:1fr}}
+  @media (max-width:520px){.visit-steps{grid-template-columns:1fr}}
+
+  /* fees + booking */
+  .money{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+  table.fees{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden}
+  .fees th,.fees td{text-align:left;padding:18px 22px;border-bottom:1px solid var(--line);vertical-align:top}
+  .fees tr:last-child td{border-bottom:0}
+  .fees th{font-size:14px;color:var(--ink-soft);font-weight:700;background:#F8F9FC}
+  .fees td:last-child,.fees th:last-child{text-align:right;white-space:nowrap}
+  .fees .price{font-family:var(--display);font-weight:700;font-size:30px;font-variation-settings:"wdth" 80}
+  .fees .what{font-weight:700;display:block}
+  .fees .incl{color:var(--ink-soft);font-size:15px;display:block;margin-top:2px}
+  .policy{margin-top:20px;font-size:15px}
+  .policy h3{font-size:18px;margin:18px 0 6px}
+  .policy p{margin:0 0 6px;color:var(--ink-soft)}
+  .book{background:var(--ink);color:#fff;border-radius:28px;padding:30px}
+  .book h2{font-size:34px;color:#fff;font-variation-settings:"wdth" 82}
+  .book p.sub{color:#C9C8E6;font-size:15px;margin:8px 0 0}
+  .book label.f{display:block;font-weight:700;font-size:15px;margin:20px 0 8px}
+  .book select{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:var(--r-s);border:0;background:#fff;color:var(--ink)}
+  .book fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}
+  .book legend{font-weight:700;font-size:15px;margin-bottom:8px;padding:0}
+  .slots{display:flex;flex-wrap:wrap;gap:8px;min-height:38px}
+  .slots .hint{color:#C9C8E6;font-size:14px}
+  .slot{border:1.5px solid #4D4A86;background:transparent;color:#fff;border-radius:999px;padding:7px 13px;font:inherit;font-size:14px;cursor:pointer}
+  .slot:hover{border-color:#fff}
+  .slot[aria-pressed="true"]{background:#fff;color:var(--ink);border-color:#fff}
+  .check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-size:15px;cursor:pointer}
+  .check input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--teal);flex:none}
+  .book .btn{width:100%;margin-top:22px;background:#3FBFAD;color:var(--ink)}
+  .book .btn:hover{background:#6FD6C7}
+  .book .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .book :focus-visible{outline-color:#6FD6C7}
+  .confirm{margin:12px 0 0;font-size:15px;color:#9FE5DA;min-height:1.4em}
+  @media (max-width:980px){.money{grid-template-columns:1fr}}
+  @media (max-width:640px){
+    .fees thead{display:none}
+    .fees tr{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 18px;border-bottom:1px solid var(--line)}
+    .fees tr:last-child{border-bottom:0}.fees td{padding:0;border:0}
+    .book{padding:22px;border-radius:20px}
+  }
+
+  /* team */
+  .team{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .team li{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);padding:26px;display:flex;flex-direction:column;gap:6px}
+  .initials{width:64px;height:64px;border-radius:50%;background:var(--lilac);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:22px;margin-bottom:10px}
+  .team .role{color:var(--ink-soft);font-size:15px}
+  .team .quals{font-size:15px;margin-top:6px}
+  .team .reg{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+  .team .reg b{display:block}
+  .team .title-note{font-size:14px;color:var(--ink-soft);background:#F8F9FC;border-radius:8px;padding:8px 10px;margin-top:8px}
+  .register-link{margin-top:24px;font-size:16px}
+  @media (max-width:900px){.team{grid-template-columns:1fr}}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:16px}
+  .gallery figure{margin:0}
+  .gallery img{width:100%;height:340px;object-fit:cover;border-radius:var(--r-l)}
+  .caption{font-size:14px;color:var(--ink-soft);margin-top:14px}
+  @media (max-width:800px){.gallery{grid-template-columns:1fr 1fr}.gallery figure:first-child{grid-column:span 2}.gallery img{height:220px}}
+  @media (max-width:420px){.gallery img{height:160px}}
+
+  /* reviews + faq */
+  .split{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+  .review-slot{border:2px dashed var(--line);border-radius:var(--r-l);padding:26px;background:var(--surface);margin-top:24px}
+  .review-slot .bar{height:11px;border-radius:6px;background:#E6E8F0;margin:10px 0}
+  .review-slot .bar.s{width:60%}
+  .faq details{border-bottom:1px solid var(--line);padding:18px 0}
+  .faq details:first-of-type{border-top:1px solid var(--line)}
+  .faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-weight:400;font-size:26px;line-height:1;color:var(--teal)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{margin:12px 0 0;color:var(--ink-soft)}
+  @media (max-width:900px){.split{grid-template-columns:1fr;gap:40px}}
+
+  /* find us */
+  .find{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+  .find h3{margin-bottom:12px}
+  .hours{width:100%;border-collapse:collapse;font-size:15px}
+  .hours td{padding:7px 0;border-bottom:1px solid var(--line)}
+  .hours td:last-child{text-align:right}
+  .hours tr.today td{font-weight:700;color:var(--teal-deep)}
+  .hours tr.today td:first-child::after{content:" (today)";font-weight:400}
+  @media (max-width:800px){.find{grid-template-columns:1fr}}
+
+  /* footer */
+  footer{background:var(--ink);color:#D6D5EA;padding:72px 0 110px;font-size:15px}
+  footer a{color:#fff}
+  .foot{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:40px}
+  footer h3{font-size:17px;color:#fff;margin-bottom:12px}
+  footer .logo{color:#fff;margin-bottom:14px}
+  footer details{border-top:1px solid #3A3870;padding:12px 0}
+  footer summary{cursor:pointer;font-weight:700;color:#fff}
+  footer details p{margin:10px 0 0}
+  .legal{margin-top:44px;padding-top:20px;border-top:1px solid #3A3870;display:flex;flex-wrap:wrap;gap:8px 28px;color:#AEADCF;font-size:14px}
+  @media (max-width:800px){.foot{grid-template-columns:1fr}}
+  @media (min-width:801px){footer{padding-bottom:40px}}
+
+  /* mobile action bar */
+  .actionbar{display:none}
+  @media (max-width:800px){
+    .actionbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:35;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
+    .actionbar .btn{padding:12px}
+    nav.main,header.site .call{display:none}
+    header.site .wrap{height:62px;gap:12px}
+    header.site .btn{margin-left:auto;padding:9px 14px;font-size:15px}
+    .logo{font-size:21px}
+    .strip .hide-sm{display:none}
+    section{padding:64px 0}
+  }
+  @media (max-width:380px){.logo span{display:none}}
+
+  /* compliance checklist layer */
+  .cx{position:relative}
+  .cx-note{display:none}
+  body.inspect .cx{outline:3px solid var(--marker);outline-offset:6px;border-radius:6px}
+  body.inspect .cx-note{display:block;position:relative;z-index:5;margin:12px 0 4px;background:var(--marker);color:var(--ink);font:400 14px/1.45 var(--body);padding:10px 12px 10px 40px;border-radius:6px;max-width:48ch;text-align:left;columns:auto}
+  body.inspect .cx-note::before{content:attr(data-n);position:absolute;left:10px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--marker);font-weight:700;font-size:12px;display:grid;place-items:center}
+  .inspect-summary{display:none}
+  body.inspect .inspect-summary{display:block;position:fixed;right:20px;bottom:20px;z-index:40;background:var(--ink);color:#fff;border:2px solid var(--marker);border-radius:14px;padding:16px 18px;max-width:320px;font-size:14px;box-shadow:0 12px 30px rgba(31,29,69,.3)}
+  @media (max-width:800px){body.inspect .inspect-summary{bottom:78px;left:12px;right:12px;max-width:none}}
+  .inspect-summary b{color:var(--marker)}
+  .inspect-summary button{margin-top:10px;background:var(--marker);color:var(--ink);border:0;border-radius:999px;font:inherit;font-weight:700;padding:6px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="demo" role="region" aria-label="About this example">
+  <div class="wrap">
+    <span>Example website for a fictional practice, built by <a href="https://asharab-portfolio.vercel.app">Asharab Hassan</a>. Names, numbers and fees are made up.</span>
+    <button class="inspect-btn" id="inspect" type="button" aria-pressed="false">Show compliance checklist</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Larchmoor Chiropractic, home">
+      <svg width="20" height="30" viewBox="0 0 20 30" aria-hidden="true"><rect x="3" y="1" width="14" height="5" rx="2.5" fill="#1F1D45"/><rect x="2" y="8.5" width="16" height="5.5" rx="2.75" fill="#0A7468"/><rect x="1.5" y="16.5" width="17" height="6" rx="3" fill="#1F1D45"/><path d="M4 25h12l-6 4.5z" fill="#1F1D45"/></svg>
+      Larchmoor <span>Chiropractic</span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#help">What we help with</a><a href="#first-visit">First visit</a><a href="#fees">Fees</a><a href="#team">Our team</a><a href="#faq">Questions</a>
+    </nav>
+    <a class="call" href="tel:+441134960627">0113 496 0627</a>
+    <a class="btn" href="#book">Book</a>
+  </div>
+</header>
+
+<div class="strip">
+  <div class="wrap">
+    <span><svg class="tick" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#0A7468"/><path d="M4.5 8.2l2.3 2.3 4.7-4.9" stroke="#fff" stroke-width="2" fill="none"/></svg>Every chiropractor here is registered with the General Chiropractic Council</span>
+    <span class="hide-sm">Chapel Allerton, Leeds LS7</span>
+    <span id="open-now">Open today until 7pm</span>
+  </div>
+</div>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Tell us where it hurts.</h1>
+        <p class="lede">A chiropractic clinic in Chapel Allerton for back, neck and joint pain. Pick the area on the figure to see what we can help with, and when you should see someone else instead.</p>
+        <div class="ctas"><a class="btn" href="#book">Book a first appointment</a><a class="btn line" href="#fees">See fees</a></div>
+        <div class="hero-photo"><img src="https://images.unsplash.com/photo-1768507423533-b87b62769758?w=1000&q=72&auto=format&fit=crop" alt="A chiropractor with both hands on the upper back of a patient lying face down on a treatment couch" fetchpriority="high"></div>
+      </div>
+
+      <div class="map" id="map">
+        <div class="map-intro">
+          <h2>Where is the pain?</h2>
+          <p>Choose an area to see what we can help with.</p>
+        </div>
+        <div class="figure" aria-hidden="true">
+          <svg viewBox="0 0 200 400" focusable="false">
+            <line class="plumb" x1="100" y1="4" x2="100" y2="396"/>
+            <g class="body-shape">
+              <ellipse cx="100" cy="36" rx="21" ry="25"/>
+              <rect x="89" y="54" width="22" height="26" rx="8"/>
+              <path d="M62 82 Q100 72 138 82 Q148 86 147 100 L137 188 Q134 212 141 238 L59 238 Q66 212 63 188 L53 100 Q52 86 62 82 Z"/>
+            </g>
+            <g fill="none" stroke="var(--lilac)" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="60,92 46,166 42,226" stroke-width="17"/>
+              <polyline points="140,92 154,166 158,226" stroke-width="17"/>
+              <polyline points="82,232 80,312 80,382" stroke-width="30"/>
+              <polyline points="118,232 120,312 120,382" stroke-width="30"/>
+            </g>
+            <circle class="halo" id="halo" cx="100" cy="200" r="30"/>
+            <g id="spine"></g>
+          </svg>
+        </div>
+        <div class="map-side">
+          <ul class="areas" id="areas" aria-label="Areas of the body"></ul>
+          <div class="panel cx" id="panel" aria-live="polite">
+            <div class="empty">
+              <h3>Choose an area</h3>
+              <p>Tap a point on the figure or a button above. You will see the problems chiropractors commonly help with there, and the signs that mean you need a GP or urgent care first.</p>
+            </div>
+            <span class="cx-note" data-n="1">Each area lists only conditions the ASA accepts evidence for chiropractic, such as low back pain, neck pain and headaches that start in the neck. There are no claims to cure anything.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="help">
+    <div class="wrap">
+      <div class="head">
+        <h2>What chiropractic can and cannot help with</h2>
+        <p class="muted">We would rather tell you now than take a fee for something we cannot help with.</p>
+      </div>
+      <div class="scope">
+        <div class="cx">
+          <h3>What we see most often</h3>
+          <ul>
+            <li>Low back pain and lumbago</li>
+            <li>Sciatica-type pain down the leg</li>
+            <li>Mechanical neck pain and stiffness</li>
+            <li>Headaches that start in the neck</li>
+            <li>Shoulder pain and stiffness</li>
+            <li>Muscle spasm and cramp</li>
+            <li>Hip and knee pain from osteoarthritis, alongside exercise</li>
+            <li>Minor sports injuries</li>
+            <li>Short-term care of ankle sprains and heel pain</li>
+          </ul>
+          <span class="cx-note" data-n="2">This list stays within the conditions the ASA and CAP accept for chiropractic. Words like "cure", "fix" or "realign" are not used.</span>
+        </div>
+        <div class="not cx">
+          <h3>What we do not treat</h3>
+          <p class="muted" style="margin:12px 0 0;font-size:16px">There is no good evidence that chiropractic helps these, so we do not offer it for them. Please see your GP.</p>
+          <ul>
+            <li>Colic or infant feeding problems</li>
+            <li>Asthma</li>
+            <li>Ear infections</li>
+            <li>Digestive problems</li>
+            <li>ADHD or behaviour</li>
+            <li>Immunity or infections</li>
+          </ul>
+          <span class="cx-note" data-n="3">States plainly what the clinic does not treat, rather than leaving room for the claims the ASA has ruled against. No "subluxation" or whole-body health claims.</span>
+        </div>
+        <div class="urgent cx" id="red-flags">
+          <div>
+            <h3>When back pain needs urgent help</h3>
+            <p style="margin:10px 0 0">Some back pain is a sign of something more serious. If you have any of these, do not book with us. <b>Call 999 or go to A&amp;E straight away.</b></p>
+          </div>
+          <div>
+            <ul>
+              <li>Loss of control of your bladder or bowels, or you cannot pass urine</li>
+              <li>Numbness around your genitals, bottom or inner thighs (the saddle area)</li>
+              <li>Weakness or numbness in both legs, or you are unsteady on your feet</li>
+              <li>Back pain with a high temperature, or after a serious fall or accident</li>
+            </ul>
+            <p style="margin:12px 0 0;font-size:15px">For pain with unexplained weight loss, or if you have had cancer, speak to your GP or call NHS 111 before seeing a chiropractor.</p>
+          </div>
+          <span class="cx-note" data-n="4">Red-flag symptoms are on the page, with where to go instead. Some conditions need a GP, and the site says so.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="first-visit">
+    <div class="wrap">
+      <div class="head">
+        <h2>Your first appointment</h2>
+        <p class="muted">It lasts about 50 minutes. Wear something you can move in, and bring a list of any medicines you take.</p>
+      </div>
+      <ol class="visit-steps">
+        <li><h3>We talk</h3><p class="time">About 15 minutes</p><p>Your symptoms, your health history, your medicines and what you want to be able to do again.</p></li>
+        <li><h3>We examine</h3><p class="time">About 15 minutes</p><p>Movement, posture, reflexes and muscle strength. We explain each test before we do it.</p></li>
+        <li><h3>We explain</h3><p class="time">About 10 minutes</p><p>What we think is going on, the options including no treatment, the possible side effects, and a likely number of visits.</p></li>
+        <li><h3>Treatment, if you agree</h3><p class="time">About 10 minutes</p><p>Usually hands-on treatment and exercises to do at home. If chiropractic is not right for you, we say so and suggest who to see.</p></li>
+      </ol>
+      <div class="consent">
+        <div class="cx">
+          <h3>Your consent, every time</h3>
+          <p>We ask before every examination and treatment, and you can say no or stop at any point. Common side effects are short-lived aches or stiffness for a day or two. We will talk you through the rarer risks before you decide.</p>
+          <span class="cx-note" data-n="5">What happens at the first visit and how consent works are explained before anyone books, as the GCC Code expects.</span>
+        </div>
+        <div class="cx">
+          <h3>A chaperone if you would like one</h3>
+          <p>Anyone can bring a friend or family member, or ask for a member of our team to be in the room. Tick the box when you book, or just tell us on the day. We may ask you to undress to your underwear for parts of the examination; gowns and shorts are always available.</p>
+          <span class="cx-note" data-n="6">A chaperone is offered, and patients know in advance whether they may be asked to undress.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="fees">
+    <div class="wrap">
+      <div class="head">
+        <h2>Fees and booking</h2>
+        <p class="muted">You pay for each appointment on the day. We do not sell courses of treatment in advance.</p>
+      </div>
+      <div class="money">
+        <div>
+          <div class="cx">
+            <table class="fees">
+              <thead><tr><th scope="col">Appointment</th><th scope="col">You pay</th></tr></thead>
+              <tbody>
+                <tr><td><span class="what">First appointment, 50 minutes</span><span class="incl">Consultation, examination, explanation of findings and treatment on the day if it is suitable and you agree</span></td><td class="price">£65</td></tr>
+                <tr><td><span class="what">Follow-up, 30 minutes</span><span class="incl">Review of how you are getting on, treatment and updated exercises</span></td><td class="price">£45</td></tr>
+                <tr><td><span class="what">Return after 6 months or more, 45 minutes</span><span class="incl">A fresh assessment if you have not seen us for a while</span></td><td class="price">£55</td></tr>
+                <tr><td><span class="what">Letter or report</span><span class="incl">For your GP, employer or insurer, on request</span></td><td class="price">£25</td></tr>
+              </tbody>
+            </table>
+            <span class="cx-note" data-n="7">Every fee is listed, with what is included in the first appointment. No pressure to buy blocks of sessions upfront.</span>
+          </div>
+          <div class="policy">
+            <div class="cx">
+              <h3>Cancelling or changing an appointment</h3>
+              <p>Free if you let us know at least 24 hours before. With less notice we charge half the appointment fee, and the full fee if you do not come. We waive this the first time, or if you are unwell.</p>
+              <span class="cx-note" data-n="8">The cancellation policy is stated before booking, so there are no surprise charges.</span>
+            </div>
+            <h3>Paying and insurance</h3>
+            <p>Card or contactless. Most health insurers cover registered chiropractors; check your policy and ask us for an invoice.</p>
+          </div>
+        </div>
+
+        <form class="book" id="book" aria-labelledby="book-title" onsubmit="return false">
+          <h2 id="book-title">Book an appointment</h2>
+          <p class="sub">Choose a time and we will text you to confirm.</p>
+          <label class="f" for="reason">Where is the problem?</label>
+          <select id="reason">
+            <option value="">Choose an area</option>
+          </select>
+          <fieldset>
+            <legend>Appointment type</legend>
+            <div class="slots" id="type">
+              <button type="button" class="slot" aria-pressed="true" data-type="First appointment (£65)">First appointment, £65</button>
+              <button type="button" class="slot" aria-pressed="false" data-type="Follow-up (£45)">Follow-up, £45</button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Choose a time</legend>
+            <div class="slots" id="slots"><span class="hint">Choose an area first.</span></div>
+          </fieldset>
+          <label class="check"><input type="checkbox" id="chaperone"> I would like a chaperone in the room</label>
+          <button class="btn" id="book-btn" type="button" disabled>Request this appointment</button>
+          <p class="confirm" id="confirm" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <div class="head">
+        <h2>Who you will see</h2>
+        <p class="muted">Only people registered with the General Chiropractic Council can call themselves chiropractors in the UK. You can check each of us on the register.</p>
+      </div>
+      <div class="cx">
+        <ul class="team">
+          <li>
+            <div class="initials" aria-hidden="true">HB</div>
+            <h3>Dr Hannah Brierley</h3>
+            <div class="role">Chiropractor and clinic owner</div>
+            <div class="quals">MChiro, AECC University College (UK), 2012</div>
+            <p class="title-note">Hannah uses "Dr" as a courtesy title. She is a chiropractor, not a registered medical practitioner.</p>
+            <div class="reg"><b>Registered with the General Chiropractic Council</b>GCC no. 00001</div>
+          </li>
+          <li>
+            <div class="initials" aria-hidden="true">OM</div>
+            <h3>Owen Mistry</h3>
+            <div class="role">Chiropractor with an interest in running injuries</div>
+            <div class="quals">MChiro, University of South Wales (UK), 2018</div>
+            <div class="reg"><b>Registered with the General Chiropractic Council</b>GCC no. 00002</div>
+          </li>
+          <li>
+            <div class="initials" aria-hidden="true">JA</div>
+            <h3>Joanne Adeyemi</h3>
+            <div class="role">Clinic manager</div>
+            <div class="quals">Runs bookings and handles feedback and complaints. Joanne does not treat patients.</div>
+            <div class="reg"><b>Not a clinician</b>Can act as a chaperone</div>
+          </li>
+        </ul>
+        <span class="cx-note" data-n="9">Each chiropractor is shown as registered with the GCC, with their number. Where "Dr" is used, the page says they are not a medical doctor.</span>
+      </div>
+      <p class="register-link">Check any chiropractor on the <a href="https://www.gcc-uk.org/" rel="noopener">General Chiropractic Council register</a>.</p>
+    </div>
+  </section>
+
+  <section id="inside">
+    <div class="wrap">
+      <div class="head"><h2>Inside the clinic</h2></div>
+      <div class="gallery">
+        <figure><img src="https://images.unsplash.com/photo-1699523229208-be1e1dd9252d?w=1200&q=70&auto=format&fit=crop" alt="A chiropractor pressing gently on the back of a patient lying face down" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1539815208687-a0f05e15d601?w=700&q=70&auto=format&fit=crop" alt="A drawing of the human spine clipped to a clipboard, among anatomy sketches" loading="lazy"></figure>
+        <figure><img src="https://images.unsplash.com/photo-1771574204208-b47e2d863bc5?w=700&q=70&auto=format&fit=crop" alt="Three red chairs in a quiet waiting area beside a tall window" loading="lazy"></figure>
+      </div>
+      <p class="caption">Example photos. A live site uses photographs of the clinic's own rooms and team.</p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap split">
+      <div class="cx">
+        <h2>What patients say</h2>
+        <p class="muted" style="margin-top:16px">On a live site, the clinic's own Google rating and latest reviews appear here and update by themselves. We never write or copy reviews.</p>
+        <div class="review-slot" aria-label="Space for the clinic's Google reviews">
+          <strong>Your Google reviews</strong>
+          <div class="bar"></div><div class="bar"></div><div class="bar s"></div>
+          <div class="bar" style="margin-top:20px"></div><div class="bar s"></div>
+        </div>
+        <span class="cx-note" data-n="10">No invented reviews, star ratings or patient stories about results. The ASA treats testimonials as claims that need the same evidence.</span>
+      </div>
+      <div class="faq">
+        <h2 style="margin-bottom:24px">Questions people ask us</h2>
+        <details><summary>Do I need to see my GP first?</summary><p>No, you can book directly. We will ask about your health and, with your permission, write to your GP if we think you need tests or a medical opinion.</p></details>
+        <details><summary>Does the treatment hurt?</summary><p>It should not. Some people feel achy or stiff for a day or two afterwards. Tell us straight away if anything is uncomfortable and we will stop or change what we are doing.</p></details>
+        <details><summary>How many appointments will I need?</summary><p>It depends on the problem. We give you an estimate at your first visit and review it after three or four appointments. If you are not improving, we will tell you and suggest other options.</p></details>
+        <details><summary>Do you treat babies and children?</summary><p>We see children over 12 with a parent or guardian present, for the same joint and muscle problems as adults. We do not treat babies.</p></details>
+        <details><summary>Is the clinic accessible?</summary><p>The treatment rooms are on the ground floor with step-free access from the street. Our couches lower to wheelchair height.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section id="find">
+    <div class="wrap">
+      <h2 style="margin-bottom:40px">Finding us</h2>
+      <div class="find">
+        <div>
+          <h3>Address and contact</h3>
+          <p>Larchmoor Chiropractic<br>7 Larchmoor Parade, Chapel Allerton<br>Leeds LS7 0XX</p>
+          <p><a href="tel:+441134960627">0113 496 0627</a><br><a href="mailto:hello@example.com">hello@example.com</a></p>
+        </div>
+        <div>
+          <h3>Opening hours</h3>
+          <table class="hours" id="hours">
+            <tr data-d="1"><td>Monday</td><td>8am to 7pm</td></tr>
+            <tr data-d="2"><td>Tuesday</td><td>8am to 7pm</td></tr>
+            <tr data-d="3"><td>Wednesday</td><td>8am to 1pm</td></tr>
+            <tr data-d="4"><td>Thursday</td><td>8am to 7pm</td></tr>
+            <tr data-d="5"><td>Friday</td><td>8am to 5pm</td></tr>
+            <tr data-d="6"><td>Saturday</td><td>9am to 1pm</td></tr>
+            <tr data-d="0"><td>Sunday</td><td>Closed</td></tr>
+          </table>
+        </div>
+        <div>
+          <h3>Getting here</h3>
+          <p>On the main bus routes from Leeds city centre, about 15 minutes. Two-hour free parking on the street outside.</p>
+          <p>We are not an emergency service. For urgent medical help call NHS 111, or 999 in an emergency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo">Larchmoor Chiropractic</div>
+        <p class="cx">Our chiropractors are registered with the <a href="https://www.gcc-uk.org/" rel="noopener">General Chiropractic Council</a>, the UK regulator for chiropractors. You can check any registration on the GCC's online register.
+          <span class="cx-note" data-n="11">Links to the regulator, so patients can check registrations themselves.</span></p>
+      </div>
+      <div class="cx">
+        <h3>Complaints</h3>
+        <details><summary>Tell us first</summary><p>Speak to Joanne, our clinic manager, in person, by phone or by email. We acknowledge every complaint within 3 working days and aim to give a full answer within 15 working days.</p></details>
+        <details><summary>If you are still unhappy</summary><p>You can raise a concern about a chiropractor with the <a href="https://www.gcc-uk.org/" rel="noopener">General Chiropractic Council</a>. You do not have to complain to us first if you would rather go straight to the GCC.</p></details>
+        <span class="cx-note" data-n="12">The complaints route is clear: the clinic first, then the GCC as the regulator.</span>
+      </div>
+      <div class="cx">
+        <h3>Policies</h3>
+        <p><a href="#">Privacy notice</a><br><a href="#">Cookie settings</a><br><a href="#">Accessibility</a></p>
+        <span class="cx-note" data-n="13">Privacy and cookie links are in every footer, as UK GDPR and PECR require.</span>
+        <p style="font-size:13px;color:#AEADCF">Example photography from Unsplash.</p>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Larchmoor Chiropractic Ltd. Registered in England and Wales, company no. 00000000.</span>
+      <span>Website last updated: <time datetime="2026-11-30">30 November 2026</time></span>
+    </div>
+  </div>
+</footer>
+
+<div class="actionbar" aria-label="Quick actions">
+  <a class="btn line" href="tel:+441134960627">Call</a>
+  <a class="btn" href="#book">Book</a>
+</div>
+
+<div class="inspect-summary" role="status" aria-live="polite">
+  <b>13 compliance items</b> marked in yellow: ASA-safe conditions, what is not treated, red flags, the first visit, consent, chaperones, fees, cancellations, GCC registration and the Dr title, no testimonials, the regulator link, complaints and privacy.
+  <br><button type="button" id="inspect-off">Hide checklist</button>
+</div>
+
+<script>
+  /* compliance layer */
+  const ib = document.getElementById('inspect');
+  const setInspect = on => { document.body.classList.toggle('inspect', on); ib.setAttribute('aria-pressed', on); ib.textContent = on ? 'Hide compliance checklist' : 'Show compliance checklist'; };
+  ib.addEventListener('click', () => setInspect(!document.body.classList.contains('inspect')));
+  document.getElementById('inspect-off').addEventListener('click', () => setInspect(false));
+
+  /* spine */
+  const NS = 'http://www.w3.org/2000/svg', spine = document.getElementById('spine');
+  let i = 0;
+  const add = (g, y, w, h) => { const r = document.createElementNS(NS, 'rect'); r.setAttribute('x', 100 - w/2); r.setAttribute('y', y); r.setAttribute('width', w); r.setAttribute('height', h); r.setAttribute('rx', h/2); r.setAttribute('class', 'v'); r.dataset.g = g; r.style.setProperty('--i', 30 - i++); spine.appendChild(r); };
+  for (let k = 0; k < 7; k++) add('c', 58 + k*3.6, 8 + k*.5, 2.6);
+  for (let k = 0; k < 12; k++) add('t', 85 + k*7.6, 11 + k*.35, 5.6);
+  for (let k = 0; k < 5; k++) add('l', 177 + k*9.4, 16 + k*.6, 7.4);
+  const sac = document.createElementNS(NS, 'path'); sac.setAttribute('d', 'M88 225 L112 225 L100 248 Z'); sac.setAttribute('class', 'v'); sac.dataset.g = 's'; sac.style.setProperty('--i', 0); spine.appendChild(sac);
+
+  /* areas: wording kept within ASA-accepted claims for chiropractic */
+  const AREAS = {
+    head:{label:'Head', title:'Headaches that start in the neck', x:100,y:30,r:30, v:['c'],
+      help:['Headaches that come from stiffness in the neck (cervicogenic headache)','Tension at the base of the skull from desk work or driving'],
+      away:'A sudden, severe headache, a headache with a stiff neck and fever or a rash, or one after a head injury needs urgent medical help. Call 999 or go to A&E.'},
+    neck:{label:'Neck', title:'Neck pain and stiffness', x:100,y:68,r:20, v:['c'],
+      help:['Mechanical neck pain, such as a stiff neck after sleeping awkwardly','Neck ache linked to working at a desk','Pain or stiffness when turning your head'],
+      away:'If the pain started after a car accident or fall, or comes with dizziness, numbness or weakness in your arms, see your GP or call NHS 111 first.'},
+    shoulder:{label:'Shoulder', title:'Shoulder pain', x:140,y:92,r:22, v:['c','t'],
+      help:['Shoulder pain and stiffness','Rotator cuff problems','Soft tissue problems around the shoulder'],
+      away:'Shoulder or arm pain with chest tightness, sweating or breathlessness can be a heart problem. Call 999.'},
+    upper:{label:'Upper back', title:'Upper back pain', x:100,y:124,r:34, v:['t'],
+      help:['General backache between the shoulder blades','Muscle spasm and tightness','Aches from long periods sitting'],
+      away:'Upper back pain with a high temperature, unexplained weight loss or chest pain needs your GP, not a chiropractor.'},
+    lower:{label:'Lower back', title:'Lower back pain', x:100,y:204,r:32, v:['l','s'],
+      help:['Non-specific low back pain, whether recent or long-standing','Lumbago','Back pain that flares when you bend, lift or sit'],
+      away:'Loss of bladder or bowel control, or numbness around your genitals or bottom, is an emergency. Call 999 or go to A&E straight away.'},
+    hip:{label:'Hip and leg', title:'Buttock, hip and leg pain', x:84,y:252,r:26, v:['l','s'],
+      help:['Sciatica-type pain running down the leg','Hip pain from osteoarthritis, alongside exercise and your GP’s care','Muscle cramp'],
+      away:'Weakness or numbness in both legs, or a leg that keeps giving way, needs urgent medical help. Call NHS 111, or 999 if it is getting worse quickly.'},
+    knee:{label:'Knee', title:'Knee pain', x:120,y:312,r:22, v:['l'],
+      help:['Knee pain from osteoarthritis, alongside exercise and your GP’s care','Minor sports injuries'],
+      away:'A hot, red, swollen knee, or one you cannot bend or straighten after an injury, needs your GP or an urgent treatment centre.'},
+    foot:{label:'Ankle and foot', title:'Ankle and foot pain', x:80,y:372,r:22, v:['l'],
+      help:['Short-term care of a sprained ankle','Heel pain from plantar fasciitis, in the short term','Minor sports injuries'],
+      away:'If you cannot put weight on it after an injury, go to an urgent treatment centre for an X-ray first.'}
+  };
+
+  const fig = document.querySelector('.figure'), areasEl = document.getElementById('areas'), panel = document.getElementById('panel'), halo = document.getElementById('halo'), reasonEl = document.getElementById('reason');
+  const note = panel.querySelector('.cx-note');
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+  Object.entries(AREAS).forEach(([key, a]) => {
+    const d = document.createElement('button'); d.type = 'button'; d.className = 'dot'; d.tabIndex = -1; d.dataset.k = key;
+    d.style.left = (a.x / 2) + '%'; d.style.top = (a.y / 4) + '%'; d.title = a.label;
+    d.addEventListener('click', () => pick(key)); fig.appendChild(d);
+    const li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button'; b.className = 'area'; b.textContent = a.label; b.dataset.k = key; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', () => pick(key)); li.appendChild(b); areasEl.appendChild(li);
+    const o = document.createElement('option'); o.value = key; o.textContent = a.label; reasonEl.appendChild(o);
+  });
+  const other = document.createElement('option'); other.value = 'other'; other.textContent = 'Somewhere else, or not sure'; reasonEl.appendChild(other);
+
+  function pick(key) {
+    const a = AREAS[key];
+    document.querySelectorAll('.dot').forEach(d => d.classList.toggle('on', d.dataset.k === key));
+    document.querySelectorAll('.area').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === key));
+    spine.querySelectorAll('.v').forEach(v => v.classList.toggle('on', a.v.includes(v.dataset.g)));
+    halo.setAttribute('cx', a.x); halo.setAttribute('cy', a.y); halo.setAttribute('r', a.r); halo.classList.add('on');
+    panel.innerHTML = `<h3>${esc(a.title)}</h3><p class="lead">Chiropractors commonly help people with:</p><ul>${a.help.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` +
+      `<div class="elsewhere"><b>See someone else first:</b> ${esc(a.away)}</div>` +
+      `<a class="btn" href="#book" id="book-area">Book for ${esc(a.label.toLowerCase())} pain</a>`;
+    panel.appendChild(note);
+    document.getElementById('book-area').addEventListener('click', () => { reasonEl.value = key; reasonEl.dispatchEvent(new Event('change')); });
+  }
+
+  /* hours */
+  const hours = { 0:null, 1:[8,19], 2:[8,19], 3:[8,13], 4:[8,19], 5:[8,17], 6:[9,13] };
+  const now = new Date(), d = now.getDay(), h = now.getHours() + now.getMinutes()/60;
+  document.querySelector(`#hours tr[data-d="${d}"]`)?.classList.add('today');
+  const fmt = x => { const hh = Math.floor(x), mm = x % 1 ? '.30' : ''; return (hh > 12 ? hh - 12 : hh) + mm + (hh >= 12 ? 'pm' : 'am'); };
+  const today = hours[d];
+  document.getElementById('open-now').textContent = today && h < today[1] ? (h < today[0] ? `Opens today at ${fmt(today[0])}` : `Open today until ${fmt(today[1])}`) : 'Closed now. Book online any time.';
+
+  /* booking */
+  const slotsEl = document.getElementById('slots'), btn = document.getElementById('book-btn'), confirmEl = document.getElementById('confirm'), typeEl = document.getElementById('type');
+  let chosen = null, apptType = 'First appointment (£65)';
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const reset = () => { chosen = null; btn.disabled = true; btn.textContent = 'Request this appointment'; confirmEl.textContent = ''; };
+  typeEl.querySelectorAll('.slot').forEach(b => b.addEventListener('click', () => {
+    typeEl.querySelectorAll('.slot').forEach(x => x.setAttribute('aria-pressed', x === b)); apptType = b.dataset.type; if (reasonEl.value) renderSlots();
+  }));
+  function nextSlots() {
+    const out = [];
+    for (let addD = 0; out.length < 6 && addD < 10; addD++) {
+      const day = new Date(); day.setDate(day.getDate() + addD);
+      const oh = hours[day.getDay()]; if (!oh) continue;
+      for (let t = oh[0] + 1; t < oh[1] - .5 && out.length < 6; t += 2.5) {
+        if (addD === 0 && t <= h + .5) continue;
+        out.push((addD === 0 ? 'Today' : addD === 1 ? 'Tomorrow' : days[day.getDay()] + ' ' + day.getDate()) + ', ' + fmt(Math.round(t * 2) / 2));
+      }
+    }
+    return out;
+  }
+  function renderSlots() {
+    reset(); slotsEl.innerHTML = '';
+    if (!reasonEl.value) { slotsEl.innerHTML = '<span class="hint">Choose an area first.</span>'; return; }
+    nextSlots().forEach(label => { const b = document.createElement('button'); b.type = 'button'; b.className = 'slot'; b.textContent = label; b.setAttribute('aria-pressed','false');
+      b.addEventListener('click', () => { slotsEl.querySelectorAll('.slot').forEach(x => x.setAttribute('aria-pressed','false')); b.setAttribute('aria-pressed','true'); chosen = label; btn.disabled = false; btn.textContent = 'Request this appointment'; confirmEl.textContent = ''; });
+      slotsEl.appendChild(b); });
+  }
+  reasonEl.addEventListener('change', renderSlots);
+  btn.addEventListener('click', () => {
+    if (!chosen) return;
+    const area = reasonEl.options[reasonEl.selectedIndex].textContent.toLowerCase();
+    const chap = document.getElementById('chaperone').checked ? ' A chaperone will be in the room.' : '';
+    confirmEl.textContent = `Requested: ${apptType}, ${area}, ${chosen}.${chap} On a live site the clinic texts you to confirm.`;
+    btn.textContent = 'Appointment requested'; btn.disabled = true;
+  });
+</script>
+</body>
+</html>
